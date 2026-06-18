@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITULO}}</title>
+<style>
+  :root { --tinta:#1a1a1a; --suave:#666; --linea:#e5e5e5; --acento:#0b5; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; color:var(--tinta);
+         line-height:1.6; background:#fafafa; }
+  .wrap { max-width:720px; margin:0 auto; padding:48px 20px; }
+  .marca { font:600 13px/1 -apple-system,Segoe UI,sans-serif; letter-spacing:.12em;
+           text-transform:uppercase; color:var(--acento); }
+  h1 { font-size:30px; line-height:1.2; margin:8px 0 4px; }
+  .fecha { color:var(--suave); font-size:14px; font-family:-apple-system,Segoe UI,sans-serif; }
+  .desc { font-size:18px; color:#333; margin:20px 0 32px; padding-bottom:24px;
+          border-bottom:1px solid var(--linea); }
+  .tema { margin:0 0 28px; }
+  .tema h2 { font-size:21px; margin:0 0 6px; }
+  .tema p { margin:6px 0; }
+  .porque { font-family:-apple-system,Segoe UI,sans-serif; font-size:14px; color:var(--suave); }
+  .tema a { color:var(--acento); text-decoration:none; font-size:14px;
+            font-family:-apple-system,Segoe UI,sans-serif; }
+  .fuentes { margin-top:40px; padding-top:24px; border-top:1px solid var(--linea);
+             font-family:-apple-system,Segoe UI,sans-serif; font-size:14px; }
+  .fuentes h3 { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--suave); }
+  .fuentes ul { padding-left:18px; } .fuentes a { color:var(--acento); }
+  .pie { margin-top:32px; font:13px/1.5 -apple-system,Segoe UI,sans-serif; color:var(--suave); }
+  .pie a { color:var(--acento); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="marca">g21 comunicación · Briefing diario</div>
+    <h1>{{TITULO}}</h1>
+    <div class="fecha">{{FECHA}}</div>
+    <p class="desc">{{DESCRIPCION}}</p>
+
+    <!-- {{TEMAS}} : por cada tema, un bloque como este -->
+    <!--
+    <div class="tema">
+      <h2>Titular del tema</h2>
+      <p>Resumen de 2-3 frases.</p>
+      <p class="porque"><strong>Por qué le importa a g21:</strong> ...</p>
+      <a href="URL">Fuente ↗</a>
+    </div>
+    -->
+    {{TEMAS}}
+
+    <div class="fuentes">
+      <h3>Fuentes consultadas</h3>
+      <!-- {{FUENTES}} : lista <li><a href="URL">Medio</a></li> -->
+      <ul>{{FUENTES}}</ul>
+    </div>
+
+    <div class="pie">
+      Generado automáticamente · <a href="archivo/">Ver historial</a>
+    </div>
+  </div>
+</body>
+</html>
