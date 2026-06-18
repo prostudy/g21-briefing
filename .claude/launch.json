@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "g21-briefing",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4521", "--directory", "/Applications/MAMP/htdocs/g21-briefing"],
+      "port": 4521
+    }
+  ]
+}
