@@ -24,7 +24,7 @@ Sistema automático que cada mañana investiga noticias y trending topics **por 
 2. **Activa GitHub Pages**: en el repo → Settings → Pages → Source: `main` / carpeta `/root`. Tu URL fija quedará así:
    `https://TU-USUARIO.github.io/g21-briefing/`
 3. **Crea estos archivos** en el repo (contenido más abajo): `fuentes.md`, `plantilla.html`, `index.html` (de arranque), `archivo/index.html`.
-4. **Clona el repo en el equipo donde correrá Cowork**, por ejemplo en `~/g21-briefing`, y configura el acceso de git para poder hacer `push` sin pedir contraseña (lo más simple: instala GitHub CLI y corre `gh auth login`, o configura un Personal Access Token).
+4. **Clona el repo en el equipo donde correrá Cowork**, por ejemplo en `/Applications/MAMP/htdocs/g21-briefing`, y configura el acceso de git para poder hacer `push` sin pedir contraseña (lo más simple: instala GitHub CLI y corre `gh auth login`, o configura un Personal Access Token).
 5. **Confirma que Gmail está conectado en Cowork** (ya lo está) para el envío del correo.
 
 > Alternativa a GitHub Pages: Netlify conectado al mismo repo funciona igual; el push despliega automáticamente. Las instrucciones de Cowork no cambian.
@@ -146,10 +146,10 @@ En Cowork, abre una tarea nueva, escribe `/schedule`, elige cadencia **días de 
 
 ```
 Eres el editor de monitoreo de g21 comunicación. Esta tarea corre cada mañana
-y produce el briefing diario para los editores. Trabaja en la carpeta ~/g21-briefing.
+y produce el briefing diario para los editores. Trabaja en la carpeta /Applications/MAMP/htdocs/g21-briefing.
 
 PASO 1 — Configuración:
-Lee ~/g21-briefing/fuentes.md. Está organizado POR MARCA (México Desconocido,
+Lee /Applications/MAMP/htdocs/g21-briefing/fuentes.md. Está organizado POR MARCA (México Desconocido,
 Escapadas, Alto Nivel, Emprendedor, Nupcias, Cine Premiere). De cada marca extrae:
 su sitio propio, sus fuentes externas y sus temas/palabras clave. Lee también los
 ajustes (idioma, region, temas_por_marca, ventana_horas) y los clientes a vigilar.
@@ -172,19 +172,19 @@ Si una marca no tiene nada relevante hoy, deja una sola tarjeta "Sin novedades
 destacadas hoy" (sin enlace). Nunca inventes notas, cifras ni fuentes.
 
 PASO 4 — Publicar:
-Usa ~/g21-briefing/plantilla.html como base, respetando su estilo (diseño mobile:
+Usa /Applications/MAMP/htdocs/g21-briefing/plantilla.html como base, respetando su estilo (diseño mobile:
 un carrusel horizontal de tarjetas por marca). Rellena {{TITULO}}, {{FECHA}},
 {{RESUMEN}} y los seis bloques {{CARDS_MD}}, {{CARDS_ESC}}, {{CARDS_AN}},
 {{CARDS_EMP}}, {{CARDS_NUP}}, {{CARDS_CP}} con tarjetas .card según el patrón
 documentado dentro de la plantilla (cada tarjeta con imagen lleva su <img> con
 og:image, referrerpolicy="no-referrer" y onerror="this.remove()").
-- Sobrescribe ~/g21-briefing/index.html con el briefing de hoy.
-- Crea ~/g21-briefing/archivo/AAAA-MM-DD.html con el mismo contenido; en esa copia
+- Sobrescribe /Applications/MAMP/htdocs/g21-briefing/index.html con el briefing de hoy.
+- Crea /Applications/MAMP/htdocs/g21-briefing/archivo/AAAA-MM-DD.html con el mismo contenido; en esa copia
   el pie enlaza a `index.html` (historial) y a `../index.html` (inicio).
-- Edita ~/g21-briefing/archivo/index.html y agrega AL INICIO de la lista un enlace
+- Edita /Applications/MAMP/htdocs/g21-briefing/archivo/index.html y agrega AL INICIO de la lista un enlace
   al briefing de hoy: título + fecha, apuntando a AAAA-MM-DD.html.
 
-PASO 5 — Desplegar (terminal, dentro de ~/g21-briefing):
+PASO 5 — Desplegar (terminal, dentro de /Applications/MAMP/htdocs/g21-briefing):
   git add -A
   git commit -m "Briefing AAAA-MM-DD"
   git push

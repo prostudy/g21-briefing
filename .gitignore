@@ -1,2 +1,6 @@
 .briefing-data/
-.claude/
+
+# Config local de Claude/Cowork (no se versiona)…
+.claude/*
+# …excepto los comandos del proyecto (p. ej. /briefing-g21)
+!.claude/commands/
