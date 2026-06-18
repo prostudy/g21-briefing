@@ -2,61 +2,200 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5">
 <title>{{TITULO}}</title>
 <style>
-  :root { --tinta:#1a1a1a; --suave:#666; --linea:#e5e5e5; --acento:#0b5; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: Georgia, 'Times New Roman', serif; color:var(--tinta);
-         line-height:1.6; background:#fafafa; }
-  .wrap { max-width:720px; margin:0 auto; padding:48px 20px; }
-  .marca { font:600 13px/1 -apple-system,Segoe UI,sans-serif; letter-spacing:.12em;
-           text-transform:uppercase; color:var(--acento); }
-  h1 { font-size:30px; line-height:1.2; margin:8px 0 4px; }
-  .fecha { color:var(--suave); font-size:14px; font-family:-apple-system,Segoe UI,sans-serif; }
-  .desc { font-size:18px; color:#333; margin:20px 0 32px; padding-bottom:24px;
-          border-bottom:1px solid var(--linea); }
-  .tema { margin:0 0 28px; }
-  .tema h2 { font-size:21px; margin:0 0 6px; }
-  .tema p { margin:6px 0; }
-  .porque { font-family:-apple-system,Segoe UI,sans-serif; font-size:14px; color:var(--suave); }
-  .tema a { color:var(--acento); text-decoration:none; font-size:14px;
-            font-family:-apple-system,Segoe UI,sans-serif; }
-  .fuentes { margin-top:40px; padding-top:24px; border-top:1px solid var(--linea);
-             font-family:-apple-system,Segoe UI,sans-serif; font-size:14px; }
-  .fuentes h3 { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--suave); }
-  .fuentes ul { padding-left:18px; } .fuentes a { color:var(--acento); }
-  .pie { margin-top:32px; font:13px/1.5 -apple-system,Segoe UI,sans-serif; color:var(--suave); }
-  .pie a { color:var(--acento); }
+  :root{
+    --bg:#f3f2ef; --card:#fff; --tinta:#1b1b1d; --suave:#6c6c72; --linea:#e7e6e2;
+    --g21:#0b5; --radius:16px; --maxw:920px;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--tinta);font-family:var(--sans);
+       line-height:1.5;padding-bottom:48px}
+  a{color:inherit;text-decoration:none}
+
+  /* Encabezado */
+  .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);
+       -webkit-backdrop-filter:saturate(1.6) blur(10px);backdrop-filter:saturate(1.6) blur(10px);
+       border-bottom:1px solid var(--linea)}
+  .top .in{max-width:var(--maxw);margin:0 auto;padding:13px 18px}
+  .kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--g21);font-weight:700}
+  .top h1{font-family:var(--serif);font-size:21px;line-height:1.18;margin:4px 0 2px;font-weight:700}
+  .top .date{font-size:12.5px;color:var(--suave)}
+  .top .resumen{font-size:13px;color:#3b3b3e;margin:9px 0 0;max-width:62ch}
+
+  /* Chips de marcas */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:11px 18px;max-width:var(--maxw);margin:0 auto;
+         scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;
+        background:#fff;border:1px solid var(--linea);color:#2f2f33;white-space:nowrap}
+  .chip i{display:inline-block;width:8px;height:8px;border-radius:50%;
+          background:var(--c,#999);margin-right:7px;vertical-align:middle}
+
+  /* Sección de marca */
+  .brand{--c:#888;max-width:var(--maxw);margin:0 auto;padding:16px 0 2px;scroll-margin-top:72px}
+  .brand .head{display:flex;align-items:baseline;gap:9px;padding:0 18px;margin-bottom:11px}
+  .brand .name{font-family:var(--serif);font-size:19px;font-weight:700;position:relative;padding-left:14px}
+  .brand .name::before{content:"";position:absolute;left:0;top:4px;bottom:3px;width:5px;
+                       border-radius:3px;background:var(--c)}
+  .brand .tag{font-size:12px;color:var(--suave)}
+  .brand .count{margin-left:auto;font-size:11.5px;color:var(--suave);white-space:nowrap}
+
+  /* Carrusel horizontal */
+  .carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+            padding:4px 18px 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .carousel::-webkit-scrollbar{display:none}
+  .card{flex:0 0 auto;width:78vw;max-width:296px;scroll-snap-align:start;background:var(--card);
+        border:1px solid var(--linea);border-radius:var(--radius);overflow:hidden;
+        box-shadow:0 1px 3px rgba(0,0,0,.05);display:flex;flex-direction:column}
+  .media{position:relative;aspect-ratio:16/10;overflow:hidden;
+         background:var(--c);
+         background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 48%,#16161a))}
+  .media .mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+               font-family:var(--serif);font-size:40px;font-weight:700;color:rgba(255,255,255,.5);
+               letter-spacing:.04em}
+  .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .ckick{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--c)}
+  .card h3{font-family:var(--serif);font-size:16.5px;line-height:1.26;margin:0;font-weight:700}
+  .sum{font-size:13px;color:#46464b;margin:0;
+       display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .why{font-size:11.5px;color:var(--suave);margin:2px 0 0;border-left:2px solid var(--c);
+       padding-left:8px;line-height:1.4}
+  .src{margin-top:auto;padding-top:4px;font-size:12px;font-weight:700;color:var(--c)}
+  .src::after{content:" ↗";font-weight:400}
+
+  /* Colores por marca */
+  .brand--md{--c:#c0461f}
+  .brand--esc{--c:#0f8a8a}
+  .brand--an{--c:#1b3a5b}
+  .brand--emp{--c:#11854a}
+  .brand--nup{--c:#b8336a}
+  .brand--cp{--c:#b22a44}
+
+  .foot{max-width:var(--maxw);margin:18px auto 0;padding:18px;border-top:1px solid var(--linea);
+        font-size:12.5px;color:var(--suave)}
+  .foot a{color:var(--g21);font-weight:600}
+
+  @media(min-width:560px){ .card{width:300px} .top h1{font-size:23px} }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="marca">g21 comunicación · Briefing diario</div>
-    <h1>{{TITULO}}</h1>
-    <div class="fecha">{{FECHA}}</div>
-    <p class="desc">{{DESCRIPCION}}</p>
 
-    <!-- {{TEMAS}} : por cada tema, un bloque como este -->
-    <!--
-    <div class="tema">
-      <h2>Titular del tema</h2>
-      <p>Resumen de 2-3 frases.</p>
-      <p class="porque"><strong>Por qué le importa a g21:</strong> ...</p>
-      <a href="URL">Fuente ↗</a>
-    </div>
-    -->
-    {{TEMAS}}
+  <!--
+  ============================================================================
+  CÓMO LLENAR ESTA PLANTILLA (el briefing la usa como base cada día)
+  ----------------------------------------------------------------------------
+  - {{TITULO}}, {{FECHA}}, {{RESUMEN}}: encabezado del día.
+  - {{CARDS_MD}} ... {{CARDS_CP}}: por cada marca, pega de 2 a 4 tarjetas .card
+    usando ESTE patrón (con imagen og:image de la fuente; si no hay, deja solo
+    el .mono y el degradado de marca aparece de respaldo):
 
-    <div class="fuentes">
-      <h3>Fuentes consultadas</h3>
-      <!-- {{FUENTES}} : lista <li><a href="URL">Medio</a></li> -->
-      <ul>{{FUENTES}}</ul>
-    </div>
+    <article class="card">
+      <div class="media">
+        <span class="mono">MD</span>
+        <img src="URL_IMAGEN" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+      </div>
+      <div class="body">
+        <div class="ckick">NOMBRE DE LA MARCA</div>
+        <h3>Titular breve</h3>
+        <p class="sum">Resumen de 1-2 frases, ágil.</p>
+        <p class="why">Por qué le importa a la marca (una línea).</p>
+        <a class="src" href="URL_FUENTE">Medio</a>
+      </div>
+    </article>
 
-    <div class="pie">
-      Generado automáticamente · <a href="archivo/">Ver historial</a>
+  - Iniciales por marca para .mono: MD, E, AN, Em, N, CP.
+  - Si una marca no tiene nada relevante hoy, deja una sola tarjeta con
+    "Sin novedades destacadas hoy" y sin enlace. Nunca inventes notas ni fuentes.
+  ============================================================================
+  -->
+
+  <header class="top">
+    <div class="in">
+      <div class="kick">g21 comunicación · Briefing diario</div>
+      <h1>{{TITULO}}</h1>
+      <div class="date">{{FECHA}}</div>
+      <p class="resumen">{{RESUMEN}}</p>
     </div>
+  </header>
+
+  <div class="chips">
+    <a class="chip brand--md" href="#mexico-desconocido"><i></i>México Desconocido</a>
+    <a class="chip brand--esc" href="#escapadas"><i></i>Escapadas</a>
+    <a class="chip brand--an" href="#alto-nivel"><i></i>Alto Nivel</a>
+    <a class="chip brand--emp" href="#emprendedor"><i></i>Emprendedor</a>
+    <a class="chip brand--nup" href="#nupcias"><i></i>Nupcias</a>
+    <a class="chip brand--cp" href="#cine-premiere"><i></i>Cine Premiere</a>
   </div>
+
+  <main>
+
+    <section class="brand brand--md" id="mexico-desconocido">
+      <div class="head">
+        <span class="name">México Desconocido</span>
+        <span class="tag">Turismo y cultura</span>
+        <span class="count">desliza ›</span>
+      </div>
+      <div class="carousel">{{CARDS_MD}}</div>
+    </section>
+
+    <section class="brand brand--esc" id="escapadas">
+      <div class="head">
+        <span class="name">Escapadas</span>
+        <span class="tag">Viajes de fin de semana</span>
+        <span class="count">desliza ›</span>
+      </div>
+      <div class="carousel">{{CARDS_ESC}}</div>
+    </section>
+
+    <section class="brand brand--an" id="alto-nivel">
+      <div class="head">
+        <span class="name">Alto Nivel</span>
+        <span class="tag">Negocios y economía</span>
+        <span class="count">desliza ›</span>
+      </div>
+      <div class="carousel">{{CARDS_AN}}</div>
+    </section>
+
+    <section class="brand brand--emp" id="emprendedor">
+      <div class="head">
+        <span class="name">Emprendedor</span>
+        <span class="tag">Startups y PyMES</span>
+        <span class="count">desliza ›</span>
+      </div>
+      <div class="carousel">{{CARDS_EMP}}</div>
+    </section>
+
+    <section class="brand brand--nup" id="nupcias">
+      <div class="head">
+        <span class="name">Nupcias</span>
+        <span class="tag">Bodas y lifestyle</span>
+        <span class="count">desliza ›</span>
+      </div>
+      <div class="carousel">{{CARDS_NUP}}</div>
+    </section>
+
+    <section class="brand brand--cp" id="cine-premiere">
+      <div class="head">
+        <span class="name">Cine Premiere</span>
+        <span class="tag">Cine y entretenimiento</span>
+        <span class="count">desliza ›</span>
+      </div>
+      <div class="carousel">{{CARDS_CP}}</div>
+    </section>
+
+  </main>
+
+  <div class="foot">
+    Generado automáticamente para los equipos editoriales de g21 comunicación ·
+    <a href="archivo/">Ver historial</a>
+  </div>
+
 </body>
 </html>

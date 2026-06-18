@@ -2,106 +2,363 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5">
 <title>Briefing g21 — jueves 18 de junio de 2026</title>
 <style>
-  :root { --tinta:#1a1a1a; --suave:#666; --linea:#e5e5e5; --acento:#0b5; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: Georgia, 'Times New Roman', serif; color:var(--tinta);
-         line-height:1.6; background:#fafafa; }
-  .wrap { max-width:720px; margin:0 auto; padding:48px 20px; }
-  .marca { font:600 13px/1 -apple-system,Segoe UI,sans-serif; letter-spacing:.12em;
-           text-transform:uppercase; color:var(--acento); }
-  h1 { font-size:30px; line-height:1.2; margin:8px 0 4px; }
-  .fecha { color:var(--suave); font-size:14px; font-family:-apple-system,Segoe UI,sans-serif; }
-  .desc { font-size:18px; color:#333; margin:20px 0 32px; padding-bottom:24px;
-          border-bottom:1px solid var(--linea); }
-  .tema { margin:0 0 28px; }
-  .tema h2 { font-size:21px; margin:0 0 6px; }
-  .tema p { margin:6px 0; }
-  .porque { font-family:-apple-system,Segoe UI,sans-serif; font-size:14px; color:var(--suave); }
-  .tema a { color:var(--acento); text-decoration:none; font-size:14px;
-            font-family:-apple-system,Segoe UI,sans-serif; }
-  .fuentes { margin-top:40px; padding-top:24px; border-top:1px solid var(--linea);
-             font-family:-apple-system,Segoe UI,sans-serif; font-size:14px; }
-  .fuentes h3 { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--suave); }
-  .fuentes ul { padding-left:18px; } .fuentes a { color:var(--acento); }
-  .pie { margin-top:32px; font:13px/1.5 -apple-system,Segoe UI,sans-serif; color:var(--suave); }
-  .pie a { color:var(--acento); }
+  :root{
+    --bg:#f3f2ef; --card:#fff; --tinta:#1b1b1d; --suave:#6c6c72; --linea:#e7e6e2;
+    --g21:#0b5; --radius:16px; --maxw:920px;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--tinta);font-family:var(--sans);
+       line-height:1.5;padding-bottom:48px}
+  a{color:inherit;text-decoration:none}
+
+  /* Encabezado */
+  .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);
+       -webkit-backdrop-filter:saturate(1.6) blur(10px);backdrop-filter:saturate(1.6) blur(10px);
+       border-bottom:1px solid var(--linea)}
+  .top .in{max-width:var(--maxw);margin:0 auto;padding:13px 18px}
+  .kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--g21);font-weight:700}
+  .top h1{font-family:var(--serif);font-size:21px;line-height:1.18;margin:4px 0 2px;font-weight:700}
+  .top .date{font-size:12.5px;color:var(--suave)}
+  .top .resumen{font-size:13px;color:#3b3b3e;margin:9px 0 0;max-width:62ch}
+
+  /* Chips de marcas */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:11px 18px;max-width:var(--maxw);margin:0 auto;
+         scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;
+        background:#fff;border:1px solid var(--linea);color:#2f2f33;white-space:nowrap}
+  .chip i{display:inline-block;width:8px;height:8px;border-radius:50%;
+          background:var(--c,#999);margin-right:7px;vertical-align:middle}
+
+  /* Sección de marca */
+  .brand{--c:#888;max-width:var(--maxw);margin:0 auto;padding:16px 0 2px;scroll-margin-top:72px}
+  .brand .head{display:flex;align-items:baseline;gap:9px;padding:0 18px;margin-bottom:11px}
+  .brand .name{font-family:var(--serif);font-size:19px;font-weight:700;position:relative;padding-left:14px}
+  .brand .name::before{content:"";position:absolute;left:0;top:4px;bottom:3px;width:5px;
+                       border-radius:3px;background:var(--c)}
+  .brand .tag{font-size:12px;color:var(--suave)}
+  .brand .count{margin-left:auto;font-size:11.5px;color:var(--suave);white-space:nowrap}
+
+  /* Carrusel horizontal */
+  .carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+            padding:4px 18px 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .carousel::-webkit-scrollbar{display:none}
+  .card{flex:0 0 auto;width:78vw;max-width:296px;scroll-snap-align:start;background:var(--card);
+        border:1px solid var(--linea);border-radius:var(--radius);overflow:hidden;
+        box-shadow:0 1px 3px rgba(0,0,0,.05);display:flex;flex-direction:column}
+  .media{position:relative;aspect-ratio:16/10;overflow:hidden;
+         background:var(--c);
+         background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 48%,#16161a))}
+  .media .mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+               font-family:var(--serif);font-size:40px;font-weight:700;color:rgba(255,255,255,.5);
+               letter-spacing:.04em}
+  .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .ckick{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--c)}
+  .card h3{font-family:var(--serif);font-size:16.5px;line-height:1.26;margin:0;font-weight:700}
+  .sum{font-size:13px;color:#46464b;margin:0;
+       display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .why{font-size:11.5px;color:var(--suave);margin:2px 0 0;border-left:2px solid var(--c);
+       padding-left:8px;line-height:1.4}
+  .src{margin-top:auto;padding-top:4px;font-size:12px;font-weight:700;color:var(--c)}
+  .src::after{content:" ↗";font-weight:400}
+
+  /* Colores por marca */
+  .brand--md{--c:#c0461f}
+  .brand--esc{--c:#0f8a8a}
+  .brand--an{--c:#1b3a5b}
+  .brand--emp{--c:#11854a}
+  .brand--nup{--c:#b8336a}
+  .brand--cp{--c:#b22a44}
+
+  .foot{max-width:var(--maxw);margin:18px auto 0;padding:18px;border-top:1px solid var(--linea);
+        font-size:12.5px;color:var(--suave)}
+  .foot a{color:var(--g21);font-weight:600}
+
+  @media(min-width:560px){ .card{width:300px} .top h1{font-size:23px} }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="marca">g21 comunicación · Briefing diario</div>
-    <h1>El Mundial 2026 manda en la agenda de México</h1>
-    <div class="fecha">jueves, 18 de junio de 2026</div>
-    <p class="desc">El Mundial 2026 domina la conversación económica y turística del país: el consumo en hoteles y restaurantes repunta, aunque IMEF y Moody's moderan la expectativa de derrama. En paralelo, el turismo internacional marca cifras récord, la inversión extranjera directa rompe máximos y el venture capital regresa, ahora más selectivo.</p>
 
-    <div class="tema">
-      <h2>El Mundial 2026 mueve el consumo, pero la derrama se modera</h2>
-      <p>Con la Copa del Mundo ya en marcha, el sector restaurantero proyecta ventas hasta 29% mayores en junio y julio y unos 112,200 empleos temporales (CANIRAC), mientras la ocupación hotelera en las sedes ronda entre 65% y 79% —por arriba de 2025, pero por debajo de lo previsto—.</p>
-      <p>IMEF y Moody's recortaron sus estimaciones: la derrama total apenas alcanzaría un máximo de 1,200 millones de dólares, con el pico de gasto proyectado entre el 22 y el 28 de junio.</p>
-      <p class="porque"><strong>Por qué le importa a g21:</strong> cruza dos verticales —economía (Alto Nivel) y turismo (México Desconocido y Escapadas)— y es el tema número uno del país esta semana.</p>
-      <a href="https://expansion.mx/economia/2026/06/mundial-2026-dejara-menos-dinero-mexico-imef">Fuente ↗</a>
+  <header class="top">
+    <div class="in">
+      <div class="kick">g21 comunicación · Briefing diario</div>
+      <h1>Las seis marcas, de un vistazo</h1>
+      <div class="date">jueves, 18 de junio de 2026</div>
+      <p class="resumen">El Mundial 2026 y el turismo récord dominan la agenda; la inversión extranjera, el venture capital, las bodas de destino y la cartelera de junio completan el panorama, marca por marca.</p>
     </div>
+  </header>
 
-    <div class="tema">
-      <h2>El turismo internacional rompe récord en México</h2>
-      <p>México recibió más de 26 millones de visitantes internacionales en el primer trimestre de 2026 (+10.2% anual), con una derrama superior a los 10,287 millones de dólares, según cifras retomadas por La Jornada y El Imparcial.</p>
-      <p>La Secretaría de Turismo prevé superar los 10 millones de visitantes solo en junio, impulsada por el Mundial, cuyo turista gasta en promedio 48% más que uno convencional.</p>
-      <p class="porque"><strong>Por qué le importa a g21:</strong> es el marco macro del turismo para los contenidos de destinos sede de México Desconocido y Escapadas.</p>
-      <a href="https://www.jornada.com.mx/noticia/2026/05/15/economia/mexico-rompe-record-en-turismo-internacional-en-primer-trimestre-del-ano-con-26-millones-de-visitantes">Fuente ↗</a>
-    </div>
-
-    <div class="tema">
-      <h2>Pueblos Mágicos: la Sectur frena nuevos nombramientos en 2026</h2>
-      <p>La titular de la Secretaría de Turismo, Josefina Rodríguez Zamora, confirmó que este año no habrá nuevos Pueblos Mágicos: la estrategia se centrará en consolidar y evaluar los 177 destinos actuales, con una posible revisión hasta 2027.</p>
-      <p>“De nada sirve hacer más sin tener turistas”, señaló la funcionaria, al subrayar que el foco está en la calidad de la experiencia y la infraestructura.</p>
-      <p class="porque"><strong>Por qué le importa a g21:</strong> México Desconocido es referencia en Pueblos Mágicos (concurso “Lo Mejor de México”); el giro de “nuevos nombramientos” a “consolidación” redefine el ángulo editorial.</p>
-      <a href="https://diariodelyaqui.mx/nacional/sectur-pausa-nuevos-nombramientos-de-pueblos-magicos-en-2026/129799">Fuente ↗</a>
-    </div>
-
-    <div class="tema">
-      <h2>La inversión extranjera directa rompe máximo histórico</h2>
-      <p>La IED en México alcanzó 23,591 millones de dólares en el primer trimestre de 2026, un récord con crecimiento anual de 10.4% (El Financiero). La reinversión de utilidades subió 33.5% y Estados Unidos fue el principal origen, con 10,210 millones.</p>
-      <p>El dato sugiere que el nearshoring se sostiene sobre todo en empresas ya instaladas que amplían operaciones, más que en nuevos jugadores.</p>
-      <p class="porque"><strong>Por qué le importa a g21:</strong> tema medular para Alto Nivel —liderazgo empresarial, T-MEC y la apuesta de las multinacionales por México—.</p>
-      <a href="https://www.elfinanciero.com.mx/economia/2026/05/26/inversion-extranjerta-en-mexico-registra-nuevo-record-con-23-mil-591-millones-de-dolares/">Fuente ↗</a>
-    </div>
-
-    <div class="tema">
-      <h2>El venture capital vuelve a México, ahora más selectivo</h2>
-      <p>Las startups mexicanas suman 2,139 millones de dólares entre 2025 (1,614 millones) y el primer trimestre de 2026 (525 millones), según datos de AMEXCAP presentados en el Mexico VC Day.</p>
-      <p>Fintech, e-commerce e inteligencia artificial son los verticales centrales, pero los fondos ya exigen monetización y eficiencia de capital, no solo crecimiento acelerado.</p>
-      <p class="porque"><strong>Por qué le importa a g21:</strong> es el núcleo de Emprendedor —hacia dónde fluye el capital y qué buscan hoy los inversionistas—.</p>
-      <a href="https://www.fintechexpert.mx/p/amexcap-vc-day-fintech-ia-mexico">Fuente ↗</a>
-    </div>
-
-    <div class="tema">
-      <h2>PropTech y logtech, protagonistas del ecosistema emprendedor</h2>
-      <p>El PropTech Latam Summit Week 2026 reunió del 1 al 5 de junio en la Ciudad de México a más de 2,000 asistentes de 19 países. El inmobiliario-tecnológico y la logtech ganan tracción por el efecto del nearshoring, mientras la IA vertical se vuelve la tesis de moda de los fondos.</p>
-      <p class="porque"><strong>Por qué le importa a g21:</strong> conecta el emprendimiento (Emprendedor) con la narrativa de nearshoring que también cubre Alto Nivel.</p>
-      <a href="https://ecosistemastartup.com/proptech-mexico-150-startups-expanden-en-latam-2026/">Fuente ↗</a>
-    </div>
-
-    <div class="fuentes">
-      <h3>Fuentes consultadas</h3>
-      <ul>
-        <li><a href="https://expansion.mx/economia/2026/06/mundial-2026-dejara-menos-dinero-mexico-imef">Expansión — IMEF reduce la expectativa de derrama del Mundial</a></li>
-        <li><a href="https://www.eluniversal.com.mx/mundo/ocupacion-hotelera-y-ventas-por-mundial-2026-aun-por-debajo-de-lo-esperado-concanaco-sigue-expectativa-de-lograr-cifras-estimadas/">El Universal — Ocupación hotelera y ventas por el Mundial (Concanaco)</a></li>
-        <li><a href="https://www.cronista.com/mexico/finanzas-economia/la-fiesta-fuera-de-las-canchas-el-mundial-2026-dispara-mas-de-30-las-ventas-en-bares-y-restaurantes-de-mexico/">El Cronista — Ventas en bares y restaurantes por el Mundial</a></li>
-        <li><a href="https://www.jornada.com.mx/noticia/2026/05/15/economia/mexico-rompe-record-en-turismo-internacional-en-primer-trimestre-del-ano-con-26-millones-de-visitantes">La Jornada — México rompe récord de turismo internacional</a></li>
-        <li><a href="https://www.gob.mx/sectur">Secretaría de Turismo (SECTUR)</a></li>
-        <li><a href="https://diariodelyaqui.mx/nacional/sectur-pausa-nuevos-nombramientos-de-pueblos-magicos-en-2026/129799">Diario del Yaqui — Sectur pausa nuevos Pueblos Mágicos</a></li>
-        <li><a href="https://www.elfinanciero.com.mx/economia/2026/05/26/inversion-extranjerta-en-mexico-registra-nuevo-record-con-23-mil-591-millones-de-dolares/">El Financiero — IED récord en el primer trimestre de 2026</a></li>
-        <li><a href="https://www.fintechexpert.mx/p/amexcap-vc-day-fintech-ia-mexico">FintechExpert — Mexico VC Day / AMEXCAP</a></li>
-        <li><a href="https://ecosistemastartup.com/proptech-mexico-150-startups-expanden-en-latam-2026/">El Ecosistema Startup — PropTech Latam Summit Week 2026</a></li>
-      </ul>
-    </div>
-
-    <div class="pie">
-      Generado automáticamente · <a href="index.html">Ver historial</a> · <a href="../index.html">Último briefing</a>
-    </div>
+  <div class="chips">
+    <a class="chip brand--md" href="#mexico-desconocido"><i></i>México Desconocido</a>
+    <a class="chip brand--esc" href="#escapadas"><i></i>Escapadas</a>
+    <a class="chip brand--an" href="#alto-nivel"><i></i>Alto Nivel</a>
+    <a class="chip brand--emp" href="#emprendedor"><i></i>Emprendedor</a>
+    <a class="chip brand--nup" href="#nupcias"><i></i>Nupcias</a>
+    <a class="chip brand--cp" href="#cine-premiere"><i></i>Cine Premiere</a>
   </div>
+
+  <main>
+
+    <!-- MÉXICO DESCONOCIDO -->
+    <section class="brand brand--md" id="mexico-desconocido">
+      <div class="head">
+        <span class="name">México Desconocido</span>
+        <span class="tag">Turismo y cultura</span>
+        <span class="count">3 temas · desliza ›</span>
+      </div>
+      <div class="carousel">
+        <article class="card">
+          <div class="media"><span class="mono">MD</span><img src="https://cdn.amxinfra.com/unotv/images/2026/05/luciernagas-tlaxcala-174322.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">México Desconocido</div>
+            <h3>Las luciérnagas de Tlaxcala encienden su mejor temporada</h3>
+            <p class="sum">El bosque de Nanacamilpa brilla del 10 de junio al 9 de agosto, con su pico justo ahora. Se esperan 120 mil visitantes y 65 mdp de derrama.</p>
+            <p class="why">Tema de temporada y altísima demanda de búsqueda: contenido ideal para la marca.</p>
+            <a class="src" href="https://www.unotv.com/turismo/temporada-luciernagas-2026-tlaxcala-fechas-donde-verlas/">UnoTV</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">MD</span></div>
+          <div class="body">
+            <div class="ckick">México Desconocido</div>
+            <h3>México rompe récord de turismo internacional</h3>
+            <p class="sum">26 millones de visitantes en el primer trimestre (+10.2%) y una derrama superior a 10,287 mdd; junio apunta aún más alto por el Mundial.</p>
+            <p class="why">Marco macro del turismo para la cobertura de destinos.</p>
+            <a class="src" href="https://www.jornada.com.mx/noticia/2026/05/15/economia/mexico-rompe-record-en-turismo-internacional-en-primer-trimestre-del-ano-con-26-millones-de-visitantes">La Jornada</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">MD</span><img src="https://blob.diariodelyaqui.mx/images/2026/03/18/sectur-pausa-nuevos-nombramientos-de-pueblos-magicos-en-2026-63d01084-focus-0-0-608-342.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">México Desconocido</div>
+            <h3>Sectur frena nuevos Pueblos Mágicos en 2026</h3>
+            <p class="sum">No habrá nuevos nombramientos este año; el foco será consolidar y evaluar los 177 destinos actuales, con revisión hasta 2027.</p>
+            <p class="why">Referencia en Pueblos Mágicos: cambia el ángulo de “nuevos” a “calidad”.</p>
+            <a class="src" href="https://diariodelyaqui.mx/nacional/sectur-pausa-nuevos-nombramientos-de-pueblos-magicos-en-2026/129799">Diario del Yaqui</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ESCAPADAS -->
+    <section class="brand brand--esc" id="escapadas">
+      <div class="head">
+        <span class="name">Escapadas</span>
+        <span class="tag">Viajes de fin de semana</span>
+        <span class="count">3 temas · desliza ›</span>
+      </div>
+      <div class="carousel">
+        <article class="card">
+          <div class="media"><span class="mono">E</span><img src="https://www.top10.mx/images/destinos/top-10-escapadas-fin-de-semana-cdmx.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Escapadas</div>
+            <h3>10 escapadas de fin de semana desde la CDMX</h3>
+            <p class="sum">Tepoztlán, Valle de Bravo, Querétaro, Taxco o Malinalco: destinos a 1–3 horas para desconectar sin pedir vacaciones.</p>
+            <p class="why">Núcleo de Escapadas: listas accionables que el lector guarda y comparte.</p>
+            <a class="src" href="https://www.top10.mx/viajes/destinos/top-10-escapadas-fin-de-semana-cdmx.html">Top10 México</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">E</span><img src="https://www.top10.mx/images/destinos/top-10-destinos-verano-mexico.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Escapadas</div>
+            <h3>Los mejores destinos para el verano 2026</h3>
+            <p class="sum">De playas a pueblos de montaña con clima fresco: una guía para planear las vacaciones de temporada alta.</p>
+            <p class="why">Estacionalidad: el verano dispara la intención de viaje.</p>
+            <a class="src" href="https://www.top10.mx/viajes/destinos/top-10-destinos-verano-mexico.html">Top10 México</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">E</span><img src="https://www.eluniversal.com.mx/resizer/v2/DYS3WDMUAJAE3LD4TVLEUNAVAU.jpg?auth=9392df175f9c6325a00c993effb7c96626d102b60385596e2bc1e2bc65f27aed" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Escapadas</div>
+            <h3>Valle de Bravo: lago, parapente y clima de montaña</h3>
+            <p class="sum">Vela y kayak en el lago, vuelo desde La Peña y la cascada Velo de Novia, a dos horas de la capital.</p>
+            <p class="why">Destino estrella de Escapadas para el verano lluvioso.</p>
+            <a class="src" href="https://www.eluniversal.com.mx/destinos/lugares-cerca-de-cdmx-para-escapar-el-fin-de-semana/">El Universal Destinos</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ALTO NIVEL -->
+    <section class="brand brand--an" id="alto-nivel">
+      <div class="head">
+        <span class="name">Alto Nivel</span>
+        <span class="tag">Negocios y economía</span>
+        <span class="count">3 temas · desliza ›</span>
+      </div>
+      <div class="carousel">
+        <article class="card">
+          <div class="media"><span class="mono">AN</span><img src="https://www.elfinanciero.com.mx/resizer/v2/ZKWQKMDZPJEAHOVGXDFN5BAWFQ.jpg?smart=true&auth=41dcb09649ac7a19bc27bd593f2d86a878d219b50fe7222b9d72ff3116874d43&width=1200&height=630" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Alto Nivel</div>
+            <h3>La inversión extranjera directa rompe máximo histórico</h3>
+            <p class="sum">23,591 mdd en el primer trimestre (+10.4%). La reinversión de utilidades subió 33.5% y EE. UU. aportó 10,210 mdd.</p>
+            <p class="why">Liderazgo empresarial, T-MEC y la apuesta de las multinacionales por México.</p>
+            <a class="src" href="https://www.elfinanciero.com.mx/economia/2026/05/26/inversion-extranjerta-en-mexico-registra-nuevo-record-con-23-mil-591-millones-de-dolares/">El Financiero</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">AN</span><img src="https://cdn-3.expansion.mx/dims4/default/3ec0931/2147483647/strip/true/crop/1200x630+0+86/resize/1200x630!/format/jpg/quality/80/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fdf%2F70%2F2c5580a14d03807d07b57262a47b%2F6-afp-20260615-b77w2de-v1-midres-mexicofblwc2026fans.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Alto Nivel</div>
+            <h3>El Mundial mueve el consumo, pero la derrama se modera</h3>
+            <p class="sum">IMEF y Moody’s recortan estimaciones: hasta 1,200 mdd como máximo. Restaurantes prevén +29% en ventas y 112 mil empleos temporales.</p>
+            <p class="why">El tema económico de la semana; cruza negocios y turismo.</p>
+            <a class="src" href="https://expansion.mx/economia/2026/06/mundial-2026-dejara-menos-dinero-mexico-imef">Expansión</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">AN</span><img src="https://abcnoticias.mx/u/fotografias/m/2026/5/7/f1280x720-346019_477694_5050.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Alto Nivel</div>
+            <h3>El nearshoring mantiene el interés, pero persisten retos</h3>
+            <p class="sum">México sube del lugar 25 al 19 en el índice de confianza de Kearney, aunque la energía y la infraestructura siguen como cuellos de botella.</p>
+            <p class="why">Debate de fondo para la audiencia ejecutiva de la marca.</p>
+            <a class="src" href="https://abcnoticias.mx/negocios/distrito-abc/2026/5/7/inversion-extranjera-en-mexico-nearshoring-mantiene-el-interes-pero-persisten-retos-estructurales-281064.html">ABC Noticias</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EMPRENDEDOR -->
+    <section class="brand brand--emp" id="emprendedor">
+      <div class="head">
+        <span class="name">Emprendedor</span>
+        <span class="tag">Startups y PyMES</span>
+        <span class="count">3 temas · desliza ›</span>
+      </div>
+      <div class="carousel">
+        <article class="card">
+          <div class="media"><span class="mono">Em</span><img src="https://substackcdn.com/image/fetch/$s_!Kly2!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4e3b39a2-59e7-4ce0-be62-2fae26614381_1280x832.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Emprendedor</div>
+            <h3>El venture capital vuelve a México, ahora más selectivo</h3>
+            <p class="sum">Las startups suman 2,139 mdd entre 2025 y el primer trimestre de 2026. Los fondos exigen monetización y eficiencia, no solo crecimiento.</p>
+            <p class="why">Hacia dónde fluye el capital y qué buscan hoy los inversionistas.</p>
+            <a class="src" href="https://www.fintechexpert.mx/p/amexcap-vc-day-fintech-ia-mexico">FintechExpert / AMEXCAP</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">Em</span><img src="https://ecosistemastartup.com/wp-content/uploads/2026/06/proptech-mexico-expansion-latam-1200x675.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Emprendedor</div>
+            <h3>PropTech y logtech, protagonistas del ecosistema</h3>
+            <p class="sum">El PropTech Latam Summit reunió a +2,000 asistentes de 19 países en la CDMX; el nearshoring impulsa lo inmobiliario y la logística.</p>
+            <p class="why">Verticales emergentes con espacio para cobertura propia.</p>
+            <a class="src" href="https://ecosistemastartup.com/proptech-mexico-150-startups-expanden-en-latam-2026/">El Ecosistema Startup</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">Em</span><img src="https://www.cronista.com/resizer/v2/Y4H3Y635KVC5HJ7TKB6Z353KKM.jpg?auth=a95aec47da9b29ccfaa0b15caf4a3f0d351f9691e8c5de3a6c80332a920b5ca9&height=630&width=1200&quality=70&smart=true" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Emprendedor</div>
+            <h3>Los grandes fondos vuelven a apostar por el fintech</h3>
+            <p class="sum">Tras años de cautela, el capital regresa a startups de México a Argentina, con el fintech y la IA como tesis centrales.</p>
+            <p class="why">Señal de reactivación para el lector emprendedor.</p>
+            <a class="src" href="https://www.cronista.com/mexico/finanzas-economia/fintech-2026-por-que-los-grandes-fondos-vuelven-a-apostar-millones-a-startups-de-mexico-a-argentina/">El Cronista</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- NUPCIAS -->
+    <section class="brand brand--nup" id="nupcias">
+      <div class="head">
+        <span class="name">Nupcias</span>
+        <span class="tag">Bodas y lifestyle</span>
+        <span class="count">3 temas · desliza ›</span>
+      </div>
+      <div class="carousel">
+        <article class="card">
+          <div class="media"><span class="mono">N</span><img src="https://bunny-wp-pullzone-igwhdjali4.b-cdn.net/wp-content/uploads/2026/03/032526-MARRIOTT-bodas-de-destino-tendencias-x640.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Nupcias</div>
+            <h3>Bodas de destino: lo que viene en 2026 en México y el Caribe</h3>
+            <p class="sum">Riviera Maya y Los Cabos lideran las tendencias de primavera-verano, con experiencias inmersivas y producción de alto nivel.</p>
+            <p class="why">Corazón editorial de Nupcias: mercado premium y de destino.</p>
+            <a class="src" href="https://newsreportmx.com/2026/03/25/lo-que-viene-en-bodas-de-destino-tendencias-primavera-2026-desde-mexico-y-el-caribe/">News Report MX</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">N</span><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Nupcias</div>
+            <h3>Las tendencias de boda que dominan 2026</h3>
+            <p class="sum">Celebraciones más íntimas (30–80 invitados), la gastronomía como protagonista y un giro eco-luxe hacia lo auténtico.</p>
+            <p class="why">Contenido evergreen de alto engagement para parejas que planean.</p>
+            <a class="src" href="https://salonify.mx/planea-tu-evento/tendencias-bodas-2026">Salonify</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">N</span></div>
+          <div class="body">
+            <div class="ckick">Nupcias</div>
+            <h3>Bridal wellness: la boda como viaje de bienestar</h3>
+            <p class="sum">Hoteles como The Westin Cozumel transforman el evento en una experiencia de descanso, nutrición y bienestar para los novios.</p>
+            <p class="why">Cruce de bodas, lifestyle y turismo, muy del ADN de g21.</p>
+            <a class="src" href="https://www.velasweddings.com/es/blog/tendencias-de-bodas-2026-que-estan-redefiniendo-las-bodas-destino">Velas Weddings</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CINE PREMIERE -->
+    <section class="brand brand--cp" id="cine-premiere">
+      <div class="head">
+        <span class="name">Cine Premiere</span>
+        <span class="tag">Cine y entretenimiento</span>
+        <span class="count">3 temas · desliza ›</span>
+      </div>
+      <div class="carousel">
+        <article class="card">
+          <div class="media"><span class="mono">CP</span><img src="https://cdn.milenio.com/uploads/media/2026/05/30/estrenos-cine-junio-peliculas-llegan.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Cine Premiere</div>
+            <h3>Junio llega cargado: Toy Story 5, Scary Movie 6 y Amos del Universo</h3>
+            <p class="sum">La cartelera del mes mezcla secuelas, terror y ciencia ficción —incluida la nueva apuesta de Spielberg— para dominar la taquilla.</p>
+            <p class="why">Guía de estrenos: el contenido más consultado de la marca.</p>
+            <a class="src" href="https://www.milenio.com/espectaculos/cine/todos-estrenos-cine-junio-2026-cartelera-peliculas-mexico">Milenio</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">CP</span><img src="https://palomaynacho.com/wp-content/uploads/2026/05/Cine-Corte-de-Caja.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Cine Premiere</div>
+            <h3>El cine mexicano ya suma 5 millones de espectadores en 2026</h3>
+            <p class="sum">“¿Quieres Ser Mi Novia?” superó los 100 mdp y encabeza el año; el cine nacional acumula 334 mdp hasta abril.</p>
+            <p class="why">Termómetro de la industria nacional para la cobertura propia.</p>
+            <a class="src" href="https://palomaynacho.com/blog/cine-mexicano-en-2026-5-millones-de-espectadores/">Paloma &amp; Nacho</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">CP</span><img src="https://centrandolanota.com/wp-content/uploads/2026/05/imagen-fotorrealista-de-una-claqueta-de-cina-y-un-rollo-de-pelicula-vintage.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Cine Premiere</div>
+            <h3>Películas mexicanas 2026: estrenos, taquilla y lo que viene</h3>
+            <p class="sum">Un panorama del año para el cine nacional: títulos, números y el reto de competir con los grandes estrenos de Hollywood.</p>
+            <p class="why">Contexto de industria que complementa la agenda de estrenos.</p>
+            <a class="src" href="https://centrandolanota.com/2026/05/30/peliculas-mexicanas-2026/">Centrando la Nota</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="foot">
+    Generado automáticamente para los equipos editoriales de g21 comunicación ·
+    <a href="index.html">Ver historial</a> &middot; <a href="../index.html">Inicio</a>
+  </div>
+
 </body>
 </html>

@@ -1,16 +1,16 @@
 # Briefing matutino g21 — Configuración en Claude Cowork
 
-Sistema automático que cada mañana investiga noticias y trending topics, los publica en una página web (URL fija + historial por fecha) y avisa a los editores por correo. Las fuentes son configurables editando un solo archivo.
+Sistema automático que cada mañana investiga noticias y trending topics **por cada marca de g21** (México Desconocido, Escapadas, Alto Nivel, Emprendedor, Nupcias, Cine Premiere), los publica en una página web **mobile** (URL fija + historial por fecha) y avisa a los editores por correo. Las fuentes son configurables por marca editando un solo archivo.
 
 ---
 
 ## Cómo funciona (flujo diario)
 
 1. Cowork dispara la tarea programada en la mañana (días laborables).
-2. Lee `fuentes.md` del repositorio: medios fijos + temas + clientes + ajustes.
-3. Busca en la web las noticias de las últimas 24 h sobre esos medios y temas.
-4. Selecciona y redacta: título, descripción, temas relevantes y fuentes.
-5. Rellena la plantilla HTML y escribe `index.html` (URL fija) + `archivo/AAAA-MM-DD.html` (historial).
+2. Lee `fuentes.md` del repositorio: marcas (sitio + fuentes + temas) + ajustes + clientes.
+3. Por cada marca, busca las noticias recientes (ventana configurable) de sus fuentes y temas, y recupera la imagen principal de cada nota.
+4. Selecciona y redacta por marca: título del día, resumen y tarjetas (titular, resumen, por qué importa, fuente, imagen).
+5. Rellena la plantilla HTML mobile (un carrusel por marca) y escribe `index.html` (URL fija) + `archivo/AAAA-MM-DD.html` (historial).
 6. Hace `git push`; GitHub Pages se actualiza solo en 1–2 minutos.
 7. Envía el correo a los editores con el resumen y los enlaces.
 
@@ -36,34 +36,39 @@ Sistema automático que cada mañana investiga noticias y trending topics, los p
 Este es el único archivo que los editores tocan para cambiar qué se monitorea. Se edita desde el navegador en GitHub (botón del lápiz → Commit). Formato sencillo a propósito, para no romper nada:
 
 ```markdown
-# Configuración de fuentes — Briefing g21
-# Edita y guarda (commit). El próximo briefing toma los cambios.
-
-## Medios fijos (se revisan siempre)
-- Nombre del medio — https://sitio1.com
-- Nombre del medio — https://sitio2.com
-
-## Temas / palabras clave (búsqueda abierta)
-- [tema 1]
-- [tema 2]
-- [tema 3]
-
-## Clientes / marcas a vigilar
-- [cliente A]
-- [cliente B]
+# Configuración de fuentes — Briefing g21 (por marca)
 
 ## Ajustes
 - idioma: español
-- region: [país]
-- max_temas: 6
-- ventana_horas: 24
+- region: México
+- temas_por_marca: 3
+- ventana_horas: 48
+
+## Marcas
+
+### México Desconocido — https://www.mexicodesconocido.com.mx
+Fuentes externas:
+- Travesías — https://www.travesiasdigital.com
+- Reportur México — https://www.reportur.com/category/mexico/
+Temas: Pueblos Mágicos · destinos · gastronomía · temporada
+
+### Alto Nivel — https://www.altonivel.com.mx
+Fuentes externas:
+- Expansión — https://expansion.mx
+- Forbes México — https://www.forbes.com.mx
+Temas: economía · nearshoring · empresas
+
+# ...una sección igual por cada marca: Escapadas, Emprendedor, Nupcias, Cine Premiere.
+
+## Clientes / marcas a vigilar
+- [cliente / anunciante real de g21]
 ```
 
 ---
 
 ## Parte 3 — Plantilla HTML: `plantilla.html`
 
-Mantiene un diseño consistente cada día. Cowork rellena el contenido y conserva el estilo.
+Mantiene un diseño consistente cada día: **mobile-first, con un carrusel horizontal de tarjetas por marca e imagen principal**. El archivo canónico es `plantilla.html`, que incluye —en un comentario— el patrón de tarjeta a rellenar y los bloques `{{CARDS_MD}} … {{CARDS_CP}}`. Cowork rellena el contenido y conserva el estilo. El bloque HTML de abajo es la versión simple anterior, solo de referencia histórica:
 
 ```html
 <!DOCTYPE html>
@@ -144,33 +149,40 @@ Eres el editor de monitoreo de g21 comunicación. Esta tarea corre cada mañana
 y produce el briefing diario para los editores. Trabaja en la carpeta ~/g21-briefing.
 
 PASO 1 — Configuración:
-Lee ~/g21-briefing/fuentes.md y extrae: medios fijos, temas/palabras clave,
-clientes a vigilar y los ajustes (idioma, region, max_temas, ventana_horas).
+Lee ~/g21-briefing/fuentes.md. Está organizado POR MARCA (México Desconocido,
+Escapadas, Alto Nivel, Emprendedor, Nupcias, Cine Premiere). De cada marca extrae:
+su sitio propio, sus fuentes externas y sus temas/palabras clave. Lee también los
+ajustes (idioma, region, temas_por_marca, ventana_horas) y los clientes a vigilar.
 
-PASO 2 — Investigar:
-Busca en la web noticias publicadas dentro de la ventana indicada (por defecto
-últimas 24 h). Cubre (a) los medios fijos y (b) los temas/palabras clave y clientes.
-Prioriza lo más relevante y lo que esté escalando (trending). Cada nota debe ser
-reciente y de fuente identificable y verificable.
+PASO 2 — Investigar (POR MARCA):
+Para CADA una de las 6 marcas, busca en la web noticias publicadas dentro de la
+ventana indicada (por defecto 48 h) en sus fuentes externas y sobre sus temas.
+Prioriza lo más relevante y lo que esté escalando. Cada nota debe ser reciente y de
+fuente identificable y verificable. Para cada nota elegida, RECUPERA SU IMAGEN
+PRINCIPAL (la etiqueta og:image de la página fuente) para usarla en la tarjeta.
 
-PASO 3 — Seleccionar y redactar (en el idioma configurado):
-Elige hasta max_temas (por defecto 6) los temas más relevantes para g21. Descarta
-relleno y duplicados. Genera:
-- TÍTULO del briefing del día (claro, incluye la fecha).
-- DESCRIPCIÓN: 1-2 frases con el panorama general del día.
-- TEMAS RELEVANTES: por cada uno → titular, resumen de 2-3 frases, una línea
-  "Por qué le importa a g21", y el enlace a la fuente.
-- FUENTES CONSULTADAS: lista de las fuentes específicas usadas (medio + enlace).
+PASO 3 — Seleccionar y redactar (en el idioma configurado), MARCA POR MARCA:
+Por cada marca elige hasta `temas_por_marca` notas (por defecto 3). Descarta relleno
+y duplicados. Genera:
+- TÍTULO del briefing del día (claro; p. ej. "Las seis marcas, de un vistazo").
+- RESUMEN: 1-2 frases con el panorama general del día entre marcas.
+- Por cada nota: titular breve, resumen ágil de 1-2 frases, una línea
+  "por qué le importa a esa marca", el enlace a la fuente y la URL de la imagen.
+Si una marca no tiene nada relevante hoy, deja una sola tarjeta "Sin novedades
+destacadas hoy" (sin enlace). Nunca inventes notas, cifras ni fuentes.
 
 PASO 4 — Publicar:
-Usa ~/g21-briefing/plantilla.html como base, respetando su estilo. Rellena
-{{TITULO}}, {{FECHA}}, {{DESCRIPCION}}, {{TEMAS}} (un bloque .tema por tema) y
-{{FUENTES}} (un <li> por fuente).
+Usa ~/g21-briefing/plantilla.html como base, respetando su estilo (diseño mobile:
+un carrusel horizontal de tarjetas por marca). Rellena {{TITULO}}, {{FECHA}},
+{{RESUMEN}} y los seis bloques {{CARDS_MD}}, {{CARDS_ESC}}, {{CARDS_AN}},
+{{CARDS_EMP}}, {{CARDS_NUP}}, {{CARDS_CP}} con tarjetas .card según el patrón
+documentado dentro de la plantilla (cada tarjeta con imagen lleva su <img> con
+og:image, referrerpolicy="no-referrer" y onerror="this.remove()").
 - Sobrescribe ~/g21-briefing/index.html con el briefing de hoy.
-- Crea ~/g21-briefing/archivo/AAAA-MM-DD.html con el mismo contenido (fecha de hoy);
-  ajusta las rutas relativas (la plantilla usa ../ para recursos si aplica).
+- Crea ~/g21-briefing/archivo/AAAA-MM-DD.html con el mismo contenido; en esa copia
+  el pie enlaza a `index.html` (historial) y a `../index.html` (inicio).
 - Edita ~/g21-briefing/archivo/index.html y agrega AL INICIO de la lista un enlace
-  al briefing de hoy: fecha + título, apuntando a AAAA-MM-DD.html.
+  al briefing de hoy: título + fecha, apuntando a AAAA-MM-DD.html.
 
 PASO 5 — Desplegar (terminal, dentro de ~/g21-briefing):
   git add -A
@@ -181,7 +193,7 @@ GitHub Pages se actualiza solo en 1-2 minutos.
 PASO 6 — Avisar a los editores:
 Envía un correo por Gmail a: [editor1@g21.com, editor2@g21.com]
 - Asunto: "Briefing g21 — AAAA-MM-DD"
-- Cuerpo: la DESCRIPCIÓN, la lista de TÍTULOS de los temas, y dos enlaces:
+- Cuerpo: el RESUMEN del día y, por cada marca, sus titulares; más dos enlaces:
   la página fija (https://TU-USUARIO.github.io/g21-briefing/) y el del día
   (https://TU-USUARIO.github.io/g21-briefing/archivo/AAAA-MM-DD.html).
 
