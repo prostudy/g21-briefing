@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5">
+<title>Las seis marcas, de un vistazo</title>
+<style>
+  :root{
+    --bg:#f3f2ef; --card:#fff; --tinta:#1b1b1d; --suave:#6c6c72; --linea:#e7e6e2;
+    --g21:#0b5; --radius:16px; --maxw:920px;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--tinta);font-family:var(--sans);
+       line-height:1.5;padding-bottom:48px}
+  a{color:inherit;text-decoration:none}
+
+  /* Encabezado */
+  .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);
+       -webkit-backdrop-filter:saturate(1.6) blur(10px);backdrop-filter:saturate(1.6) blur(10px);
+       border-bottom:1px solid var(--linea)}
+  .top .in{max-width:var(--maxw);margin:0 auto;padding:13px 18px}
+  .kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--g21);font-weight:700}
+  .top h1{font-family:var(--serif);font-size:21px;line-height:1.18;margin:4px 0 2px;font-weight:700}
+  .top .date{font-size:12.5px;color:var(--suave)}
+  .top .resumen{font-size:13px;color:#3b3b3e;margin:9px 0 0;max-width:62ch}
+
+  /* Chips de marcas */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:11px 18px;max-width:var(--maxw);margin:0 auto;
+         scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;
+        background:#fff;border:1px solid var(--linea);color:#2f2f33;white-space:nowrap}
+  .chip i{display:inline-block;width:8px;height:8px;border-radius:50%;
+          background:var(--c,#999);margin-right:7px;vertical-align:middle}
+
+  /* Sección de marca */
+  .brand{--c:#888;max-width:var(--maxw);margin:0 auto;padding:16px 0 2px;scroll-margin-top:72px}
+  .brand .head{display:flex;align-items:baseline;gap:9px;padding:0 18px;margin-bottom:11px}
+  .brand .name{font-family:var(--serif);font-size:19px;font-weight:700;position:relative;padding-left:14px}
+  .brand .name::before{content:"";position:absolute;left:0;top:4px;bottom:3px;width:5px;
+                       border-radius:3px;background:var(--c)}
+  .brand .tag{font-size:12px;color:var(--suave)}
+  .brand .count{margin-left:auto;font-size:11.5px;color:var(--suave);white-space:nowrap}
+
+  /* Carrusel horizontal */
+  .carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+            padding:4px 18px 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .carousel::-webkit-scrollbar{display:none}
+  .card{flex:0 0 auto;width:78vw;max-width:296px;scroll-snap-align:start;background:var(--card);
+        border:1px solid var(--linea);border-radius:var(--radius);overflow:hidden;
+        box-shadow:0 1px 3px rgba(0,0,0,.05);display:flex;flex-direction:column}
+  .media{position:relative;aspect-ratio:16/10;overflow:hidden;
+         background:var(--c);
+         background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 48%,#16161a))}
+  .media .mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+               font-family:var(--serif);font-size:40px;font-weight:700;color:rgba(255,255,255,.5);
+               letter-spacing:.04em}
+  .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .ckick{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--c)}
+  .card h3{font-family:var(--serif);font-size:16.5px;line-height:1.26;margin:0;font-weight:700}
+  .sum{font-size:13px;color:#46464b;margin:0;
+       display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .why{font-size:11.5px;color:var(--suave);margin:2px 0 0;border-left:2px solid var(--c);
+       padding-left:8px;line-height:1.4}
+  .src{margin-top:auto;padding-top:4px;font-size:12px;font-weight:700;color:var(--c)}
+  .src::after{content:" ↗";font-weight:400}
+
+  /* Colores por marca */
+  .brand--md{--c:#c0461f}
+  .brand--esc{--c:#0f8a8a}
+  .brand--an{--c:#1b3a5b}
+  .brand--emp{--c:#11854a}
+  .brand--nup{--c:#b8336a}
+  .brand--cp{--c:#b22a44}
+
+  .foot{max-width:var(--maxw);margin:18px auto 0;padding:18px;border-top:1px solid var(--linea);
+        font-size:12.5px;color:var(--suave)}
+  .foot a{color:var(--g21);font-weight:600}
+
+  @media(min-width:560px){ .card{width:300px} .top h1{font-size:23px} }
+</style>
+</head>
+<body>
+
+
+  <header class="top">
+    <div class="in">
+      <div class="kick">g21 comunicación · Briefing diario</div>
+      <h1>Las seis marcas, de un vistazo</h1>
+      <div class="date">miércoles, 01 de julio de 2026</div>
+      <p class="resumen">Turismo récord (34.5M) y las luciérnagas de Tlaxcala en México Desconocido; hoteles boutique y enoturismo de verano en Escapadas; el T-MEC, Banxico y la economía del Mundial en Alto Nivel; la IA y el auge fintech en Emprendedor; las bodas de destino y LGBTQ+ en Nupcias; y de Toy Story 5 a Moana en Cine Premiere.</p>
+    </div>
+  </header>
+
+  <div class="chips">
+    <a class="chip brand--md" href="#mexico-desconocido"><i></i>México Desconocido</a>
+    <a class="chip brand--esc" href="#escapadas"><i></i>Escapadas</a>
+    <a class="chip brand--an" href="#alto-nivel"><i></i>Alto Nivel</a>
+    <a class="chip brand--emp" href="#emprendedor"><i></i>Emprendedor</a>
+    <a class="chip brand--nup" href="#nupcias"><i></i>Nupcias</a>
+    <a class="chip brand--cp" href="#cine-premiere"><i></i>Cine Premiere</a>
+  </div>
+
+  <main>
+
+    <section class="brand brand--md" id="mexico-desconocido">
+      <div class="head">
+        <span class="name">México Desconocido</span>
+        <span class="tag">Turismo y cultura</span>
+        <span class="count">10 temas · desliza ›</span>
+      </div>
+      <div class="carousel">        <article class="card">
+          <div class="media"><span class="mono">MD</span><img src="https://tribuna-media.s3.mx-central-1.amazonaws.com/uploads/2026/06/Con-34.5-millones-de-visitantes-extranjeros-Mexico-rompe-record-en-2026-Sheinbaum-02.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">México Desconocido</div>
+            <h3>México rompe récord histórico: 34.5 millones de visitantes extranjeros en 2026</h3>
+            <p class="sum">Entre enero y abril de 2026 llegaron al país 34.5 millones de visitantes internacionales, la cifra más alta registrada para ese período, impulsada por el Mundial FIFA 2026 y un crecimiento europeo de hasta 34% en turistas españoles.</p>
+            <p class="why">El auge turístico sin precedentes es el contexto que da relevancia a todo el contenido de México Desconocido: millones de visitantes nuevos necesitan descubrir destinos auténticos.</p>
+            <a class="src" href="https://tribuna.com.mx/mexico/2026/06/12/con-34-5-millones-de-visitantes-extranjeros-mexico-rompe-record-en-2026-sheinbaum_569752/">Tribuna</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">MD</span><img src="https://mundoejecutivocdmx.com/wp-content/uploads/2026/06/Temporada-de-Luciernagas-Tlaxcala-2026-refuerzan-seguridad-y-esperan-mas-de-120-mil-visitantes.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">México Desconocido</div>
+            <h3>Temporada de luciérnagas 2026 en Tlaxcala espera 120 mil visitantes</h3>
+            <p class="sum">Del 10 de junio al 9 de agosto operan 23 centros de avistamiento en Nanacamilpa y Calpulalpan con operativo de seguridad de siete dependencias federales; se proyecta una derrama económica de 68 millones de pesos.</p>
+            <p class="why">El fenómeno de luciérnagas es el tema estrella del calendario editorial de verano de México Desconocido; sigue vigente hasta agosto.</p>
+            <a class="src" href="https://mundoejecutivocdmx.com/turismo/temporada-de-luciernagas-tlaxcala-2026-refuerzan-seguridad-y-esperan-mas-de-120-mil-visitantes/">Mundo Ejecutivo CDMX</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">MD</span></div>
+          <div class="body">
+            <div class="ckick">México Desconocido</div>
+            <h3>SECTUR respalda las luciérnagas de Tlaxcala como atractivo único de México</h3>
+            <p class="sum">La Secretaría de Turismo federal declaró el avistamiento de luciérnagas en Tlaxcala como espectáculo natural sin igual en el país, sumando proyección nacional e internacional a la temporada 2026.</p>
+            <p class="why">El respaldo institucional eleva la visibilidad del destino; México Desconocido puede amplificar la narrativa oficial con contenido editorial de profundidad.</p>
+            <a class="src" href="https://www.gob.mx/sectur/articulos/tlaxcala-presenta-temporada-de-luciernagas-2026-un-imperdible-turistico-unico-de-mexico?idiom=es">SECTUR / gob.mx</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">MD</span><img src="https://assets.ejecentral.com.mx/dims4/default/35f0dde/2147483647/strip/true/crop/1200x630+0+35/resize/1200x630!/quality/90/?url=https%3A%2F%2Fk3-prod-ejecentral.s3.us-west-2.amazonaws.com%2Fbrightspot%2Ff5%2Ffd%2F1c23a7444f24840441077ecfeda4%2Fturismo-estado-de-mexico.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">México Desconocido</div>
+            <h3>Pueblos Mágicos del Edomex, ruta cultural para aficionados del Mundial 2026</h3>
+            <p class="sum">Autoridades del Estado de México lanzaron la estrategia "Destinos Futboleros" con actividades culturales en 12 Pueblos Mágicos y Toluca, pensada para los miles de turistas que llegan al Estadio Azteca para los partidos del torneo.</p>
+            <p class="why">La combinación Mundial + Pueblos Mágicos es un ángulo editorial poderoso: turistas internacionales que ya están en el país buscando experiencias auténticas.</p>
+            <a class="src" href="https://la-lista.com/mexico/mundial-2026-conoce-la-ruta-de-pueblos-magicos-en-el-estado-de-mexico-para-visitar-despues-de-los-partidos">La-Lista</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">MD</span><img src="https://blob.tusbuenasnoticias.com/images/2026/06/04/pueblos-magicos-cerca-de-las-sedes-del-mundial-2026-para-conocer-en-mexico-2-b6d4de2f.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">México Desconocido</div>
+            <h3>Tequila, Santiago NL y Tepotzotlán: Pueblos Mágicos junto a las sedes del Mundial</h3>
+            <p class="sum">Tequila (Guadalajara), Santiago (Monterrey, 30 min) y Tepotzotlán (CDMX) encabezan la lista de Pueblos Mágicos accesibles para los aficionados que visitan las tres sedes mexicanas del Mundial FIFA 2026.</p>
+            <p class="why">México Desconocido puede publicar guías prácticas de alto tráfico: destinos patrimoniales y naturales para turistas que ya viajan al país por el torneo.</p>
+            <a class="src" href="https://www.tusbuenasnoticias.com/noticias/turismo/2026/06/04/60706-pueblos-magicos-cerca-de-sedes-del-mundial-2026-en-mexico">Tus Buenas Noticias</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">MD</span><img src="https://static.wixstatic.com/media/3a1abe_e5e47607c3734675b2f0996fecd1c96b~mv2.webp/v1/fill/w_1000,h_560,al_c,q_85,usm_0.66_1.00_0.01/3a1abe_e5e47607c3734675b2f0996fecd1c96b~mv2.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">México Desconocido</div>
+            <h3>SECTUR pausa nuevos Pueblos Mágicos en 2026 para consolidar los 177 existentes</h3>
+            <p class="sum">La secretaria Josefina Rodríguez Zamora confirmó que no habrá nuevos nombramientos este año; los 177 destinos serán evaluados integralmente para mejorar la experiencia turística y su comunicación hacia viajeros.</p>
+            <p class="why">La pausa en nombramientos es noticia de política turística directa: abre espacio editorial a México Desconocido para reportajes profundos sobre Pueblos Mágicos que merecen más visibilidad.</p>
+            <a class="src" href="https://www.labartolina.com.mx/post/frena-sectur-nuevos-pueblos-m%C3%A1gicos-en-2026-priorizan-fortalecer-destinos-existentes">La Bartolina</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">MD</span><img src="https://mexicotravelchannel.com.mx/wp-content/uploads/2026/06/DESTINOS-Desfile-de-los-Locos-2026-en-San-Miguel-de-Allende-todo-lo-que-debes-saber-2.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">México Desconocido</div>
+            <h3>Desfile de los Locos 2026 en San Miguel de Allende: fiesta y disfraces el 14 de junio</h3>
+            <p class="sum">El 14 de junio la edición 2026 del Desfile de los Locos llenó el centro histórico de San Miguel de Allende con vecinos en trajes extravagantes, música y dulces lanzados al público en honor a San Juan Bailón.</p>
+            <p class="why">San Miguel de Allende es uno de los destinos más icónicos y buscados de México; sus tradiciones folclóricas únicas son contenido natural para México Desconocido.</p>
+            <a class="src" href="https://mexicotravelchannel.com.mx/desfile-de-los-locos-2026-en-san-miguel-de-allende-todo-lo-que-debes-saber/">México Travel Channel</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">MD</span><img src="https://cambiodigitalnoticias.com/wp-content/uploads/2026/06/papantla.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">México Desconocido</div>
+            <h3>Cosmovisión totonaca y Voladores de Papantla en la Feria de Corpus Christi 2026</h3>
+            <p class="sum">El 4 de junio, danzantes y voladores totonacas realizaron la Ofrenda al Volador en Papantla, Veracruz, con procesión, misa episcopal y el Son del Perdón ante el Monumento al Volador como parte de la Feria de Corpus Christi.</p>
+            <p class="why">Los Voladores de Papantla son Patrimonio Cultural Inmaterial de la UNESCO; su ritual es uno de los más fotogénicos y significativos de México, ideal para México Desconocido.</p>
+            <a class="src" href="https://cambiodigitalnoticias.com/cosmovision-totonaca-y-tradicion-religiosa-presentes-en-el-jueves-de-corpus-christi-papantla-2026/">Cambio Digital Noticias</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">MD</span><img src="https://img.travesiasdigital.com/cdn-cgi/image/quality=90,format=auto,onerror=redirect/cdn-cgi/image/width=1073,height=540,quality=90,format=auto,onerror=redirect/2020/01/orcas-noaa.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">México Desconocido</div>
+            <h3>Temporada regulada de nado con orcas en BCS: activa hasta el 31 de julio 2026</h3>
+            <p class="sum">La primera temporada regulada de avistamiento y nado con orcas en La Ventana, Baja California Sur, opera hasta el 31 de julio con un máximo de 5 nadadores y 5 embarcaciones por evento, bajo el plan de manejo pionero en Latinoamérica de Semarnat.</p>
+            <p class="why">BCS es un destino estrella de México Desconocido y esta actividad única en el continente con regulación oficial atrae a viajeros de naturaleza y aventura de alto perfil.</p>
+            <a class="src" href="https://www.travesiasdigital.com/destinos/mexico/norte/baja-california-sur/ya-se-puede-nadar-con-orcas-en-baja-california-sur/">Travesías Digital</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">MD</span></div>
+          <div class="body">
+            <div class="ckick">México Desconocido</div>
+            <h3>Temporada Gastronómica Guanajuato ¡Sí Sabe! activa hasta agosto con 33 municipios</h3>
+            <p class="sum">La iniciativa une a 33 municipios de Guanajuato con rutas de sabores, festivales y experiencias culinarias hasta el 30 de agosto de 2026; el Festival de la Parrillada del Rincón en San Francisco del Rincón se celebra el 26 de julio.</p>
+            <p class="why">La gastronomía regional es pilar editorial de México Desconocido; Guanajuato concentra Pueblos Mágicos con tradición culinaria activa durante todo el verano.</p>
+            <a class="src" href="https://guanajuato.mx/noticia/continua-la-experiencia-de-los-sabores-e-identidad-en-la-temporada-gastronomica-guanajuato-si-sabe">Guanajuato.mx</a>
+          </div>
+        </article></div>
+    </section>
+
+    <section class="brand brand--esc" id="escapadas">
+      <div class="head">
+        <span class="name">Escapadas</span>
+        <span class="tag">Viajes de fin de semana</span>
+        <span class="count">10 temas · desliza ›</span>
+      </div>
+      <div class="carousel">        <article class="card">
+          <div class="media"><span class="mono">E</span><img src="https://img.travesiasdigital.com/cdn-cgi/image/quality=90,format=auto,onerror=redirect/cdn-cgi/image/width=1280,height=922,quality=90,format=auto,onerror=redirect/2026/06/00-header-Amanvari.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Escapadas</div>
+            <h3>Amanvari abre en agosto: el primer resort Aman de México llega al East Cape de BCS</h3>
+            <p class="sum">Solo 18 casitas con vista al Mar de Cortés en un enclave de 1,500 acres entre desierto y playa virgen. Travesías confirma apertura el 1 de agosto 2026; incluye restaurantes japonés, italiano y cocina de fuego abierto, spa con temazcal y hammam.</p>
+            <p class="why">Apertura de temporada de un resort ultra exclusivo en México es noticia de viaje mayor; ideal para la línea de hoteles boutique y lujo de Escapadas.</p>
+            <a class="src" href="https://www.travesiasdigital.com/noticias/amanvari-aman-mexico/">Travesías</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">E</span><img src="https://www.eluniversal.com.mx/resizer/v2/FMZZGUQBDFGKBDZRXM6HY6ZBPY.jpg?auth=51e66e7f940bfff9701ad5b7a2adb4ed39527435067c38b7877a3f953e9e1f5e" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Escapadas</div>
+            <h3>Ver luciérnagas en julio: guía de precios y fechas cerca de CDMX</h3>
+            <p class="sum">Los Dinamos (CDMX), Nanacamilpa (Tlaxcala) y Rancho La Mesa (Edomex) ofrecen tours de luciérnagas durante julio desde 300 hasta 1,000 pesos por persona, con fechas limitadas los fines de semana. El tour del Parque Los Dinamos cuesta 600 pesos e incluye actividades adicionales.</p>
+            <p class="why">Experiencia de temporada única e irrepetible en julio, perfecta para una escapada de un día o fin de semana corto desde CDMX; combina naturaleza, magia nocturna y precio accesible.</p>
+            <a class="src" href="https://www.eluniversal.com.mx/destinos/cuanto-cuesta-ir-a-ver-luciernagas-y-dormir-en-nanacamilpa/">El Universal Destinos</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">E</span><img src="https://kchcomunicacion.com/wp-content/uploads/2026/05/Valle-de-Guadalupe-por-que-el-Napa-Valley-mexican-1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Escapadas</div>
+            <h3>Valle de Guadalupe: el paraíso del vino mexicano va más allá de las copas</h3>
+            <p class="sum">Con la temporada de vendimia acercándose (julio-agosto), el Valle produce más del 90% del vino nacional y cinco de sus restaurantes tienen estrella Michelin. Hoteles como Banyan Tree Veya y Bruma Wine Resort ofrecen estadías entre viñedos desde 3,460 pesos.</p>
+            <p class="why">Enoturismo y gastronomía de alta gama en road trip desde CDMX o GDL; la vendimia convierte julio en el mejor momento del año para visitar el destino.</p>
+            <a class="src" href="https://kchcomunicacion.com/2026/05/29/valle-de-guadalupe-el-paraiso-del-vino-mexicano-va-mas-alla-de-las-copas/">KCH Comunicación</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">E</span><img src="https://img.travesiasdigital.com/cdn-cgi/image/quality=90,format=auto,onerror=redirect/cdn-cgi/image/width=1280,height=922,quality=75,format=auto,onerror=redirect/2025/02/05-interna-5-hoteles-boutique-para-hospedarte-en-la-colonia-roma-ignacia.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Escapadas</div>
+            <h3>6 hoteles boutique para hospedarte en la Roma y la Condesa este verano</h3>
+            <p class="sum">Travesías presenta una selección de hoteles pequeños e independientes —Brick, Dama, Hippodrome, Casa Ignacia, entre otros— enclavados en los barrios más vibrantes de CDMX, perfectos para una escapada urbana de fin de semana con diseño y carácter propio.</p>
+            <p class="why">Los hoteles boutique en colonias de moda son el anzuelo perfecto para el lector de Escapadas que busca turismo urbano aspiracional sin salir de la ciudad.</p>
+            <a class="src" href="https://www.travesiasdigital.com/destinos/mexico/centro-y-golfo/ciudad-de-mexico/hoteles-boutique-para-hospedarte-en-la-colonia-roma-y-condesa/">Travesías</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">E</span><img src="https://www.eluniversal.com.mx/resizer/v2/XZZGNHUSINGDHKJNTXN2TPBJ64.jpg?auth=663e2caec30f7da8dd7c024002b0dfcf6c768b8d50561219180233d610dedea6" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Escapadas</div>
+            <h3>Centros ecoturísticos en Puebla para una escapada de verano refrescante</h3>
+            <p class="sum">El Universal Destinos destaca Zacatlán (Cascadas Tulimán, segunda más alta de México con 350 m), Cuetzalan y Honey como los mejores ecoparques poblanos para julio: ríos, pozas naturales, tirolesas y cabañas con cascada propia.</p>
+            <p class="why">Puebla está a 2 h de CDMX y ofrece naturaleza exuberante con la lluvia de verano en apogeo, diferenciándose del destino de playa masivo para la audiencia de Escapadas.</p>
+            <a class="src" href="https://www.eluniversal.com.mx/destinos/centros-ecoturisticos-en-puebla-para-una-escapada-de-verano/">El Universal Destinos</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">E</span><img src="https://www.informador.mx/__export/1781113428198/sites/elinformador/img/2026/06/10/tapalpa_mazamitla_version1781113364270.jpg_1047795727.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Escapadas</div>
+            <h3>Tapalpa o Mazamitla: el escape perfecto a 2 horas de los partidos del Mundial en GDL</h3>
+            <p class="sum">Con los partidos del Mundial 2026 en Guadalajara como excusa, El Informador compara estos dos Pueblos Mágicos jaliscienses: bosques, cabañas y cascadas a solo dos horas de la sede. Tapalpa tiene senderos y miradores; Mazamitla, su Festival del Venado activo hasta el 29 de junio.</p>
+            <p class="why">Combina la fiebre mundialista con escapadas rurales cercanas a GDL, dos ganchos de temporada en una sola nota con alto potencial de tráfico.</p>
+            <a class="src" href="https://www.informador.mx/jalisco/tapalpa-o-mazamitla-el-destino-perfecto-a-dos-horas-de-los-partidos-del-mundial-2026-en-guadalajara-20260607-0118.html">El Informador</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">E</span><img src="https://media.dreamerslabtravel.mx/library/2026/05/mineral-chico-pWsF.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Escapadas</div>
+            <h3>Mineral del Chico: la aventura secreta de Hidalgo a 2 horas de la CDMX</h3>
+            <p class="sum">Dreamers Lab Travel recorre este Pueblo Mágico en el Parque Nacional El Chico: más de 200 formaciones rocosas para escalar, circuito de tirolesas de 1,400 m, puente colgante y camping con vistas de bosque centenario.</p>
+            <p class="why">Destino de aventura poco saturado a 2 h de CDMX; las lluvias de verano potencian su paisaje verde y lo convierten en contraste ideal al destino de playa masivo.</p>
+            <a class="src" href="https://dreamerslabtravel.mx/mineral-del-chico-la-aventura-secreta-de-hidalgo/">Dreamers Lab Travel</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">E</span><img src="https://www.eluniversal.com.mx/resizer/v2/DYS3WDMUAJAE3LD4TVLEUNAVAU.jpg?auth=9392df175f9c6325a00c993effb7c96626d102b60385596e2bc1e2bc65f27aed" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Escapadas</div>
+            <h3>5 lugares cerca de CDMX para escapar el fin de semana</h3>
+            <p class="sum">El Universal repasa destinos a menos de 3 horas de la capital, desde Tepoztlán y Valle de Bravo hasta Malinalco y Taxco, con opciones para todos los presupuestos y estilos de viaje durante el verano.</p>
+            <p class="why">Contenido de alta relevancia y tráfico permanente para Escapadas; conecta directamente con el lector metropolitano que busca destinos cercanos y accesibles en temporada alta.</p>
+            <a class="src" href="https://www.eluniversal.com.mx/destinos/lugares-cerca-de-cdmx-para-escapar-el-fin-de-semana/">El Universal Destinos</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">E</span><img src="https://img.travesiasdigital.com/cdn-cgi/image/quality=90,format=auto,onerror=redirect/2018/03/sonja-guina-2235-unsplash.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Escapadas</div>
+            <h3>Cabañas para escapar en pareja: opciones con encanto cerca de la ciudad</h3>
+            <p class="sum">Travesías reúne una selección de cabañas acogedoras en destinos de bosque y montaña ideales para una escapada romántica de fin de semana, con propiedades que combinan confort y entorno natural alejado del ruido.</p>
+            <p class="why">Las escapadas en pareja y las cabañas son perennial top performers en Escapadas; ideal para activar en vacaciones de verano cuando la demanda de hospedaje íntimo se dispara.</p>
+            <a class="src" href="https://www.travesiasdigital.com/destinos/cabanas-escapar-en-pareja/">Travesías</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">E</span><img src="https://www.informador.mx/__export/1782255843745/sites/elinformador/img/2026/06/23/chapala_1_version1782255842152.jpg_206373378.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Escapadas</div>
+            <h3>Escapadas de un día cerca de Guadalajara para turistas del Mundial: Chapala y más</h3>
+            <p class="sum">El Informador reporta que el corredor Chapala-Ajijic lidera las escapadas de un día desde GDL durante el Mundial 2026: pueblo ribereño, galerías de arte, restaurantes internacionales y el atardecer sobre el lago más grande de México.</p>
+            <p class="why">Chapala-Ajijic tiene perfil boutique y gastronómico alineado a Escapadas, y la afluencia mundialista amplía el alcance editorial con un gancho de actualidad.</p>
+            <a class="src" href="https://www.informador.mx/jalisco/mundial-2026-escapadas-de-un-dia-cerca-de-guadalajara-para-turistas-20260623-0171.html">El Informador</a>
+          </div>
+        </article></div>
+    </section>
+
+    <section class="brand brand--an" id="alto-nivel">
+      <div class="head">
+        <span class="name">Alto Nivel</span>
+        <span class="tag">Negocios y economía</span>
+        <span class="count">10 temas · desliza ›</span>
+      </div>
+      <div class="carousel">        <article class="card">
+          <div class="media"><span class="mono">AN</span><img src="https://www.infobae.com/resizer/v2/AOY55DIBEVGYPBWH2LROV66DVY.png?auth=4e09c4a11b7a5c607b48fbea30a76aabca9feaf3368a6a16d56bf54a945b7f8a&amp;smart=true&amp;width=1200&amp;height=630&amp;quality=85" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Alto Nivel</div>
+            <h3>EU no extenderá el T-MEC: arranca cuenta regresiva de 10 años</h3>
+            <p class="sum">El 1 de julio de 2026, la administración Trump anunció que no prorrogará el T-MEC por 16 años; el tratado sigue vigente pero entra en período de revisión anual hasta 2036. Sheinbaum confirmó que el acuerdo no se cancela y México ya firmó la extensión.</p>
+            <p class="why">La incertidumbre comercial con EE.UU. es el riesgo número uno para la inversión y las cadenas de suministro; la alta dirección debe replantear estrategias de nearshoring y sourcing ante una negociación que se extenderá hasta 2036.</p>
+            <a class="src" href="https://www.infobae.com/mexico/2026/06/30/estados-unidos-no-extendera-el-t-mec-adelanta-reuters-arranca-cuenta-regresiva-de-10-anos-para-el-tratado-comercial/">Infobae México</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">AN</span></div>
+          <div class="body">
+            <div class="ckick">Alto Nivel</div>
+            <h3>Banxico congela tasa en 6.50% y da por cerrado el ciclo de recortes</h3>
+            <p class="sum">En su reunión de junio 2026, la Junta de Gobierno de Banxico mantuvo la tasa de referencia en 6.50% por unanimidad y señaló que la mantendrá en ese nivel por tiempo prolongado, pese a que la inflación general cayó a 3.55% en la primera quincena del mes.</p>
+            <p class="why">El fin del ciclo expansivo fija el piso de financiamiento para capex e inversión; los CFO deben recalibrar sus modelos de costo de capital para el segundo semestre bajo este nuevo escenario.</p>
+            <a class="src" href="https://mx.investing.com/news/economic-indicators/banxico-mantiene-tasa-de-interes-sin-cambios-en-650-no-anticipa-mas-recortes-3665486">Investing.com México</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">AN</span><img src="https://mundoejecutivo.com.mx/wp-content/uploads/2026/06/image-68.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Alto Nivel</div>
+            <h3>Inflación cede a 3.55% en junio 2026, pero servicios siguen en 4.6%</h3>
+            <p class="sum">El INEGI reportó que el INPC bajó 0.11% quincenal en la primera quincena de junio 2026, con inflación general anual de 3.55%; la subyacente se ubicó en 4.12%, presionada por el componente de servicios al 4.6%.</p>
+            <p class="why">La moderación inflacionaria mejora el poder adquisitivo del consumidor y reduce presiones salariales, pero la rigidez en servicios sigue afectando márgenes operativos de empresas del sector terciario.</p>
+            <a class="src" href="https://mundoejecutivo.com.mx/actualidad/inflacion-anual-desacelera-a-3-55-en-la-primera-quincena-de-junio-de-2026/">Mundo Ejecutivo</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">AN</span><img src="https://cdn-3.expansion.mx/dims4/default/795a432/2147483647/strip/true/crop/1800x945+0+128/resize/1200x630!/format/jpg/quality/80/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F54%2Fc6%2F6c2129ee4fa582cc9f5eead0d60a%2F2-xpa-web-dinero-billetes-monedas-ahp-025.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Alto Nivel</div>
+            <h3>Banxico recorta PIB 2026 a 1.1%; inversión débil por incertidumbre T-MEC</h3>
+            <p class="sum">El Banco de México redujo su estimación de crecimiento de 2026 de 1.6% a 1.1% en mayo, citando la caída de la inversión privada y la revisión del T-MEC; la convergencia al 3% de inflación se pospone al segundo trimestre de 2027.</p>
+            <p class="why">Un PIB de apenas 1.1% limita el mercado interno y obliga a la alta dirección a priorizar eficiencia operativa y diversificación de mercados sobre estrategias de crecimiento orgánico en el corto plazo.</p>
+            <a class="src" href="https://expansion.mx/economia/2026/05/27/banxico-reduce-sus-pronosticos-crecimiento-pib-1-2026">Expansión</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">AN</span><img src="https://cdn-3.expansion.mx/dims4/default/0aef9c9/2147483647/strip/true/crop/1196x628+2+0/resize/1200x630!/format/jpg/quality/80/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fbc%2F69%2Fa0c180454454bb4fb8d7d62223bc%2F500.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Alto Nivel</div>
+            <h3>Las 500 de Expansión 2026: 18.6 billones en ventas y 5.1 millones de empleos</h3>
+            <p class="sum">La edición 2026 del ranking de Expansión revela que las mayores corporaciones del país generaron 18.6 billones de pesos en ventas y más de 5.1 millones de empleos; Pemex encabeza con ingresos de 1.52 billones de pesos, seguida por América Móvil, Walmart México y FEMSA.</p>
+            <p class="why">La radiografía anual es referencia obligada para benchmarking sectorial de rentabilidad y posicionamiento competitivo en un entorno de desaceleración; 31 nuevas empresas ingresaron al listado este año.</p>
+            <a class="src" href="https://expansion.mx/empresas/2026/06/01/las-500-empresas-mas-importantes-de-mexico-2026">Expansión</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">AN</span></div>
+          <div class="body">
+            <div class="ckick">Alto Nivel</div>
+            <h3>79% de directivos mexicanos anticipa estancamiento o recesión en 2026: KPMG</h3>
+            <p class="sum">El estudio Perspectivas de la Alta Dirección 2026 de KPMG —554 líderes encuestados— revela que 79% proyecta escenario adverso; 65% prevé nuevas inversiones en digitalización; 72% señala la falta de Estado de derecho como principal obstáculo de negocio.</p>
+            <p class="why">El termómetro ejecutivo muestra cómo la cúpula empresarial prioriza control de costos, IA y resiliencia sobre expansión, definiendo el apetito de riesgo corporativo para el segundo semestre de 2026.</p>
+            <a class="src" href="https://kpmg.com/mx/es/sala-de-prensa/comunicados-de-prensa/2026/01/cp-seis-de-cada-diez-empresas-en-mexico-realizaran-nuevas-inversiones-en-2026-kpmg.html">KPMG México</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">AN</span><img src="https://cdn-3.expansion.mx/dims4/default/1cad948/2147483647/strip/true/crop/1800x945+0+128/resize/1200x630!/format/jpg/quality/80/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F9f%2Fbb%2F2450369b4a8688b94e92909b2734%2Fmundial-2026-impacto-economico-mexico-pib-futbol-industria.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Alto Nivel</div>
+            <h3>Mundial 2026: derrama de hasta 4,000 mdd en México con impacto acotado en PIB</h3>
+            <p class="sum">Análisis de Expansión y The CIU estiman una derrama directa de entre 2,570 y 4,000 millones de dólares para las tres sedes mexicanas (CDMX, Guadalajara y Monterrey), con ~105,000 empleos temporales; el efecto sobre el PIB anual se estima en apenas 0.13%.</p>
+            <p class="why">Los ejecutivos deben calibrar expectativas: el Mundial es acelerador real de consumo en retail, alimentos y hospitalidad, pero no reemplaza una estrategia de crecimiento sostenida; el timing de activaciones comerciales es clave.</p>
+            <a class="src" href="https://expansion.mx/economia/2026/06/04/mexico-gana-mas-futbol-que-mundial-2026-impacto-economico">Expansión</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">AN</span><img src="https://cdn.milenio.com/uploads/media/2026/06/02/palcohabientes-estadio-banorte-recibiran-boletos.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Alto Nivel</div>
+            <h3>37% de empresas mexicanas invirtió hasta 15 mdp en marketing para el Mundial</h3>
+            <p class="sum">Según KPMG, el 37% de las empresas en México destinó entre 1 y 15 millones de pesos a estrategias comerciales para el Mundial 2026; Adidas, Coca-Cola, Banorte y Amazon encabezan los patrocinios Masters de la Selección Mexicana.</p>
+            <p class="why">El dato ilustra la apuesta empresarial por el marketing de oportunidad; las marcas sin patrocinio oficial deben diseñar estrategias de activación digital o ambush marketing para no perder relevancia durante el torneo.</p>
+            <a class="src" href="https://www.milenio.com/negocios/empresas-mexicanas-invierten-mdp-marketing-mundial-2026-kpmg">Milenio</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">AN</span><img src="https://cdn.forbes.com.mx/2026/06/mundial-futbol-fifa.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Alto Nivel</div>
+            <h3>La lección de marketing del Mundial: el negocio le gana a la pasión</h3>
+            <p class="sum">Forbes México analiza cómo las marcas patrocinadoras priorizan ROI medible sobre vínculo emocional deportivo; el 'Tri' llegó a 31 patrocinadores oficiales en 2026, récord frente a los 22 de Qatar 2022, con enfoque data-driven en los contratos.</p>
+            <p class="why">Para directores de marketing y brand management, el Mundial es caso de estudio en ROI de patrocinio vs. marketing de oportunidad: cuándo conviene el contrato oficial y cuándo la activación digital independiente.</p>
+            <a class="src" href="https://forbes.com.mx/cuando-el-negocio-le-gana-a-la-pasion-la-leccion-de-marketing-que-deja-el-mundial-2026/">Forbes México</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">AN</span><img src="https://vanguardia-industrial.net/wp-content/uploads/2026/04/Foto-nota4-06-04-2026-150x150.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Alto Nivel</div>
+            <h3>Nearshoring: México capta 52 proyectos de IED con récord de 23,600 mdd en Q1 2026</h3>
+            <p class="sum">México consolidó 52 nuevos proyectos de inversión extranjera directa en lo que va de 2026, con IED récord de 23,600 millones de dólares en el primer trimestre (+10.4% interanual); manufactura, automotriz y semiconductores lideran los flujos.</p>
+            <p class="why">La ventana de nearshoring sigue abierta —Banxico la ubica en apogeo hasta 2030—, pero los retos de agua, talento e infraestructura exigen que la alta dirección acelere decisiones de localización antes de que la demanda supere la oferta.</p>
+            <a class="src" href="https://vanguardia-industrial.net/mexico-capta-52-proyectos-de-inversion-extranjera-en-2026-y-se-consolida-como-destino-clave-del-nearshoring/">Vanguardia Industrial</a>
+          </div>
+        </article></div>
+    </section>
+
+    <section class="brand brand--emp" id="emprendedor">
+      <div class="head">
+        <span class="name">Emprendedor</span>
+        <span class="tag">Startups y PyMES</span>
+        <span class="count">10 temas · desliza ›</span>
+      </div>
+      <div class="carousel">        <article class="card">
+          <div class="media"><span class="mono">Em</span><img src="https://cdn-3.expansion.mx/dims4/default/147ef75/2147483647/strip/true/crop/1253x658+0+0/resize/1200x630!/brightness/0x2/format/jpg/quality/80/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fd2%2Fc4%2Fa91f289b4e9f99f2278ad94f2c6c%2Fcapital-emprendedor-mexico-ia-startups-2026.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Emprendedor</div>
+            <h3>IA ya es el 3er sector con más VC en México según AMEXCAP</h3>
+            <p class="sum">En el VC Day 2026, AMEXCAP reportó que la inteligencia artificial se posicionó como el tercer vertical de mayor inversión en el ecosistema mexicano, tras fintech y e-commerce; en 2025 y Q1 2026 se captaron 2,139 mdd en startups nacionales.</p>
+            <p class="why">Los fondos de VC priorizan IA: señal directa de hacia dónde dirigir la propuesta de valor de una startup para atraer capital en 2026.</p>
+            <a class="src" href="https://expansion.mx/mercados/2026/06/09/la-ia-se-posiciona-entre-los-sectores-clave-del-capital-emprendedor-en-mexico-amexcap">Expansión</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">Em</span><img src="https://cdn.forbes.com.mx/2026/06/zertuche.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Emprendedor</div>
+            <h3>2,139 mdd invertidos en startups mexicanas: fintech, e-commerce e IA dominan</h3>
+            <p class="sum">Forbes México reporta que la inversión acumulada en 2025 más el Q1 2026 suma 2,139 millones de dólares en startups nacionales, con fintech, comercio electrónico e inteligencia artificial como los tres sectores que concentran el mayor flujo de capital privado.</p>
+            <p class="why">Cifra de referencia indispensable para emprendedores que buscan fondeo o necesitan entender el apetito real del mercado de VC en México.</p>
+            <a class="src" href="https://forbes.com.mx/invierten-2139-mdd-en-startups-mexicanas-fintech-ecommerce-e-inteligencia-artificial/">Forbes México</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">Em</span><img src="https://elceo.com/wp-content/uploads/2026/02/Ecosistema_Fintech_se_consolida_Mexico_795_startups_activas.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Emprendedor</div>
+            <h3>México suma 795 fintech activas y entra en fase de consolidación AI-First</h3>
+            <p class="sum">El Fintech Radar 2026 de Finnovista registra 795 fintech operando en México con solo 5% de mortalidad y 70% de empresas con más de cinco años de vida; el ecosistema evoluciona hacia un modelo donde la IA es estándar operativo y la rentabilidad reemplaza al crecimiento a cualquier costo.</p>
+            <p class="why">Muestra la madurez del mercado fintech: para PyMES hay más opciones de servicios financieros digitales que nunca, y para emprendedores del sector la competencia ya es sofisticada.</p>
+            <a class="src" href="https://elceo.com/fintech/mexico-suma-795-fintech-y-entra-en-fase-de-consolidacion-en-2026/">El CEO</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">Em</span><img src="https://agentedigitalizado.com/wp-content/uploads/2026/04/agentedigitalizadoblog6.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Emprendedor</div>
+            <h3>Solo 1 de 5 PyMES mexicanas usa IA de forma sistemática en 2026</h3>
+            <p class="sum">Aunque el 44% de las PyMES ya probó alguna herramienta de inteligencia artificial, apenas el 19% la integra de manera regular y solo el 5.8% la tiene incrustada en sus procesos core; la barrera principal es el desconocimiento de casos de uso concretos.</p>
+            <p class="why">Dato accionable: la mayoría de los competidores aún no explotan la IA; para la PyME que la adopte hoy existe una ventaja real y medible frente a su sector.</p>
+            <a class="src" href="https://agentedigitalizado.com/ia-pymes-mexicanas-adopcion-2026/">Agente Digitalizado</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">Em</span><img src="https://cdn-3.expansion.mx/dims4/default/40b9539/2147483647/strip/true/crop/4666x2450+0+88/resize/1200x630!/format/jpg/quality/80/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F63%2F99%2Fbeb574724f4caa7827027a767d87%2Flas-franquicias-en-mexico-enfrentan-la-incertidumbre-del-t-mec-pese-a-ello-creceran-6-en-2026-gracias-a-esto.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Emprendedor</div>
+            <h3>Franquicias en México crecerán 6% en 2026 pese a incertidumbre del T-MEC</h3>
+            <p class="sum">El sector franquiciador proyecta crecer 6% impulsado por la Copa Mundial FIFA 2026 y la digitalización de operaciones; México cuenta con más de 1,500 marcas franquiciantes —84% nacionales— y el 90% de unidades franquiciadas supera los cinco años de vida.</p>
+            <p class="why">Para emprendedores que buscan escalar con riesgo acotado, la franquicia es el modelo de negocio con mayor tasa de supervivencia en el mercado mexicano.</p>
+            <a class="src" href="https://expansion.mx/empresas/2026/02/18/franquicias-mexico-enfrentan-tmec-pese-a-ello-creceran">Expansión</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">Em</span><img src="https://files.merca20.com/uploads/2026/04/comercio-electronico-mexico.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Emprendedor</div>
+            <h3>México y Brasil encabezan e-commerce en Latam; mercado local supera 48,984 mdd</h3>
+            <p class="sum">México proyecta ventas en línea por casi 49 mil millones de dólares en 2026, con el 17.7% del retail minorista ya en canales digitales —porcentaje superior al de EE.UU.—; el 51% de los emprendedores digitales ya fabrica sus propios productos.</p>
+            <p class="why">El mercado digital mexicano crece a tasas de dos dígitos: para PyMES con o sin tienda física, vender en línea es ya una necesidad competitiva, no una opción.</p>
+            <a class="src" href="https://www.merca20.com/e-commerce-en-america-latina-2026-mexico-y-brasil-encabezan-el-crecimiento/">Merca2.0</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">Em</span><img src="https://spanish.entrepreneur.com/wp-content/uploads/sites/3/2026/04/latin-american-startups-0426-g-842856832-edit.jpg?resize=1024,655" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Emprendedor</div>
+            <h3>VC en Latam: menos rondas pero tickets más grandes; startups sin rentabilidad quedan fuera</h3>
+            <p class="sum">Las rondas de capital de riesgo en América Latina cayeron a 681, el nivel más bajo desde 2017, pero el monto promedio por operación aumentó; los fondos exigen economías sólidas, baja quema de caja y camino creíble hacia la rentabilidad antes de invertir.</p>
+            <p class="why">Alerta estratégica para fundadores en proceso de fundraising: el mercado cambió y las reglas del juego son más exigentes que en años anteriores.</p>
+            <a class="src" href="https://spanish.entrepreneur.com/noticias/en-2026-persisten-retos-para-las-startups-latinoamericanas-a-pesar-del-crecimiento-de-inversion-en-2025">Entrepreneur en Español</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">Em</span></div>
+          <div class="body">
+            <div class="ckick">Emprendedor</div>
+            <h3>SAT actualiza catálogos CFDI 4.0 en junio 2026 y exige respaldo documental real</h3>
+            <p class="sum">El SAT publicó en junio de 2026 una actualización de catálogos del CFDI 4.0 con cambios en claves de uso, regímenes fiscales y clasificación de productos; la reforma fiscal 2026 también obliga a tener evidencia documental (contratos, fotos, acuses) que respalde cada operación facturada.</p>
+            <p class="why">Obligación fiscal urgente: emitir un CFDI sin respaldo real puede implicar suspensión del certificado digital (CSD) y pérdida de efectos fiscales para la PyME.</p>
+            <a class="src" href="https://blog.gigstack.pro/post/reforma-fiscal-2026-nuevas-reglas-cfdi-sat">Gigstack Blog</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">Em</span></div>
+          <div class="body">
+            <div class="ckick">Emprendedor</div>
+            <h3>86 millones de mexicanos usarán servicios financieros digitales al cierre de 2026</h3>
+            <p class="sum">Un análisis del ecosistema fintech proyecta que para diciembre de 2026 casi 86 millones de mexicanos tendrán al menos un servicio financiero digital activo, impulsado por la expansión del SPEI, los pagos con QR y la penetración de smartphones en zonas semi-urbanas.</p>
+            <p class="why">Para PyMES, el mercado de pagos digitales ya tiene masa crítica; adoptar e-wallets, OXXO Pay o cobros por SPEI es una ventaja de conversión inmediata.</p>
+            <a class="src" href="https://bzpay.com.mx/tendencias-fintech-que-dominaran-mexico-en-2026/">BZPAY</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">Em</span></div>
+          <div class="body">
+            <div class="ckick">Emprendedor</div>
+            <h3>Fintechs buscan Ley 2.0 para regular criptomonedas en México con nueva CNBV</h3>
+            <p class="sum">Con el cambio de titular en la CNBV, el sector fintech impulsa una reforma a la Ley Fintech original para actualizar el marco regulatorio de los criptoactivos; actualmente Banxico no ha otorgado ninguna autorización bajo la Circular 4/2019, dejando a los exchanges en un limbo legal parcial.</p>
+            <p class="why">Emprendedores en cripto deben monitorear esta reforma: definirá si pueden operar exchanges o wallets bajo un marco formal y seguro en México.</p>
+            <a class="src" href="https://www.lapoliticaonline.com/mexico/economia-mx/con-cabrera-en-la-cnbv-las-fintech-buscan-una-ley-2-0-para-actualizar-las-reglas-del-juego-8521">La Política Online</a>
+          </div>
+        </article></div>
+    </section>
+
+    <section class="brand brand--nup" id="nupcias">
+      <div class="head">
+        <span class="name">Nupcias</span>
+        <span class="tag">Bodas y lifestyle</span>
+        <span class="count">10 temas · desliza ›</span>
+      </div>
+      <div class="carousel">        <article class="card">
+          <div class="media"><span class="mono">N</span><img src="https://blog.twb.mx/wp-content/uploads/2026/01/29.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Nupcias</div>
+            <h3>Tendencias de bodas 2026: experiencias, arte y autenticidad como nuevos ejes</h3>
+            <p class="sum">TWB presenta el panorama completo: celebraciones más pequeñas pero experienciales, eco-luxe, mesas serpenteantes (infinity tables), florería con frutas de temporada y paletas en negro, blanco, serenity blue y cobre. Las parejas mexicanas huyen de formatos genéricos.</p>
+            <p class="why">Guía evergreen de tendencias generales 2026 que cubre decoración, estética y experiencia nupcial; pilar editorial ideal para Nupcias como punto de partida de contenidos del mes.</p>
+            <a class="src" href="https://blog.twb.mx/tendencias-de-bodas-2026/">TWB Blog</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">N</span></div>
+          <div class="body">
+            <div class="ckick">Nupcias</div>
+            <h3>Tendencias de fotografía y video de boda 2026: documental, analógico y flash editorial</h3>
+            <p class="sum">El estilo documental emotivo, el regreso del film analógico (Super 8) y el flash directo en la pista dominan la fotografía nupcial; la cobertura integral —foto, video cinematográfico y contenido digital para redes— se convierte en el estándar para parejas modernas.</p>
+            <p class="why">Responde directamente al eje de calendario 'fotografía y videografía de bodas'; guía útil para parejas que buscan fotógrafo o videógrafo con criterio claro en 2026.</p>
+            <a class="src" href="https://blog.twb.mx/tendencias-de-fotografia-y-video-para-bodas-2026-asi-se-van-a-contar-las-historias/">TWB Blog</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">N</span><img src="https://static.wixstatic.com/media/56dc7f_b066de8822e147d1a7b2cdaaf0e2eb46~mv2.jpg/v1/fill/w_1000,h_667,al_c,q_85,usm_0.66_1.00_0.01/56dc7f_b066de8822e147d1a7b2cdaaf0e2eb46~mv2.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Nupcias</div>
+            <h3>Cómo elegir bien a tu fotógrafo de bodas: guía completa 2026</h3>
+            <p class="sum">Antes de comparar precios, lo decisivo es identificar cómo el fotógrafo cuenta historias: estilo narrativo, consistencia del portafolio y química personal. La guía recomienda reservar entre 9 y 12 meses antes porque los mejores profesionales agotan sus fechas rápido.</p>
+            <p class="why">Recurso práctico para el eje de fotografía nupcial de Nupcias; puede adaptarse como guía descargable, carrusel o nota patrocinada con fotógrafos certificados.</p>
+            <a class="src" href="https://www.jorgearranzphoto.com/post/c%C3%B3mo-elegir-fot%C3%B3grafo-de-bodas-gu%C3%ADa-completa-2026">Jorge Arranz Photo</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">N</span><img src="https://i0.wp.com/foodandpleasure.com/wp-content/uploads/2026/03/haciendas-en-mexico-bodas2-1.jpg?fit=1200%2C1500&amp;ssl=1" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Nupcias</div>
+            <h3>Haciendas en México donde casarte y hospedar a tus invitados en el mismo lugar</h3>
+            <p class="sum">Food &amp; Pleasure recopila las haciendas más espectaculares del país —desde Hacienda Tamchen en Yucatán hasta San Gabriel de las Palmas en Morelos— con hospedaje in situ para vivir la boda como un fin de semana de experiencias compartidas.</p>
+            <p class="why">Responde directamente al eje editorial 'haciendas en México para bodas'; contenido muy buscado por parejas que planean bodas destino dentro del país.</p>
+            <a class="src" href="https://foodandpleasure.com/haciendas-en-mexico-bodas/">Food &amp; Pleasure</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">N</span><img src="https://blog.twb.mx/wp-content/uploads/2026/01/IMG_6661.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Nupcias</div>
+            <h3>Bridal beauty 2026: menos reglas, más identidad y bienestar real</h3>
+            <p class="sum">El maquillaje nupcial de 2026 abandona la transformación radical: piel satinada con bases ligeras, colorete protagonista, ojos en tonos cálidos neutros y una filosofía de autenticidad. El bienestar holístico —drenajes, aromaterapia, yoga prenupocial— se integra al ritual de la novia moderna.</p>
+            <p class="why">Conecta el eje de bridal wellness y maquillaje inclusivo; abre conversación sobre marcas gender-free como Fenty Beauty, MAC y Glossier para contenido patrocinado.</p>
+            <a class="src" href="https://blog.twb.mx/tendencias-de-bridal-beauty-2026-menos-reglas-mas-identidad/">TWB Blog</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">N</span><img src="https://www.hola.com/horizon/landscape/7abc8ba72656-conamoreweddings-tobiastumacphotography.jpg?im=Resize=(1200)" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Nupcias</div>
+            <h3>Las 6 tendencias gastronómicas que más veremos en las bodas de 2026</h3>
+            <p class="sum">El showcooking es el nuevo protagonista: estaciones en vivo de tacos gourmet, corte de res y cocteles de autor complementan el formato family style donde los platillos viajan al centro de la mesa. El 67 % de las parejas ya pide menús que reflejen su historia.</p>
+            <p class="why">Aborda el eje de gastronomía del calendario editorial con datos concretos; genera conversación y alianzas con caterings y venues anunciantes de Nupcias.</p>
+            <a class="src" href="https://www.hola.com/novias/20260411894420/tendencias-gastronomicas-bodas-2026/">¡Hola!</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">N</span></div>
+          <div class="body">
+            <div class="ckick">Nupcias</div>
+            <h3>Bodas LGBTQ+ en Los Cabos: primer destino del mundo certificado Queer Committed</h3>
+            <p class="sum">Los Cabos obtuvo la certificación 'Queer Destinations Committed', consolidándose como el destino de lujo más inclusivo de México para bodas igualitarias: playas privadas, servicios especializados y proveedores que garantizan una celebración sin barreras.</p>
+            <p class="why">Cubre directamente el eje de bodas igualitarias LGBTQ+ y destinos del calendario editorial; posiciona a Nupcias como referente inclusivo y atrae audiencia diversa.</p>
+            <a class="src" href="https://ronival.com/es/blog/boda-lgbtq-los-cabos/">Ronival Los Cabos</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">N</span></div>
+          <div class="body">
+            <div class="ckick">Nupcias</div>
+            <h3>Bodas colectivas LGBTIQ+ en CDMX 2026: trámite gratuito, requisitos y fechas</h3>
+            <p class="sum">El Registro Civil de la Ciudad de México abrió inscripción para bodas colectivas LGBTIQ+ y cambios de género gratuitos, con ceremonias especiales en el marco del Orgullo 2026. Una opción accesible y celebratoria para parejas en la capital.</p>
+            <p class="why">Noticia de actualidad directa para la audiencia LGBTQ+ de Nupcias; combina información útil y urgente con el espíritu celebratorio del mes del orgullo.</p>
+            <a class="src" href="https://grupoanimal.mx/estados/bodas-colectivas-lgbt-junio-cdmx">Grupo Animal</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">N</span></div>
+          <div class="body">
+            <div class="ckick">Nupcias</div>
+            <h3>Así serán las bodas en 2026: corsés, eco-luxe y bienestar como hilo conductor</h3>
+            <p class="sum">Bridetique resume las megatendencias del año: moda con corsés y capas removibles para cambiar el look entre ceremonia y fiesta, celebraciones eco-luxe, infinity tables y bienestar como filosofía transversal. La personalización extrema sustituye los paquetes estándar.</p>
+            <p class="why">Visión amplia y editorial de tendencias 2026 en moda, decoración y experiencia nupcial; perspectiva de revista mexicana dirigida directamente a la audiencia de Nupcias.</p>
+            <a class="src" href="https://www.bridetique.mx/magazine/tendencias-bodas-2026-lo-que-marcara-estilo-moda-y-experiencias">Bridetique</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">N</span><img src="https://www.revistanovias.mx/wp-content/uploads/2025/04/Demetrios.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Nupcias</div>
+            <h3>Tendencias nupciales 2026: naturaleza, autenticidad y estilo personal</h3>
+            <p class="sum">Revista Novias de México señala que la novia 2026 prioriza mostrar su identidad real sobre seguir tendencias masivas: vestidos con elementos removibles, mantillas en lugar del velo largo, y paleta de tonos tierra y musgo que dialogan con los espacios naturales del venue.</p>
+            <p class="why">Perspectiva editorial desde publicación nupcial mexicana de referencia; complementa la cobertura de moda nupcial y decoración para el calendario de Nupcias.</p>
+            <a class="src" href="https://www.revistanovias.mx/2025/04/30/tendencias-nupciales-2026/">Revista Novias de México</a>
+          </div>
+        </article></div>
+    </section>
+
+    <section class="brand brand--cp" id="cine-premiere">
+      <div class="head">
+        <span class="name">Cine Premiere</span>
+        <span class="tag">Cine y entretenimiento</span>
+        <span class="count">10 temas · desliza ›</span>
+      </div>
+      <div class="carousel">        <article class="card">
+          <div class="media"><span class="mono">CP</span><img src="https://img.proceso.com.mx/goRz4rUZrvaQjlOiH92nwixDCdxR7S4HQNxrO63yvME/rs:fill:1200:630:0/g:fp:0.5:0.5/f:jpg/aHR0cHM6Ly9hc3NldHMucHJvY2Vzby5jb20ubXgvaW1nLzE3ODI1MjQyMzk1NDYtNzVsOGpvLmpwZWc" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Cine Premiere</div>
+            <h3>Moscas de Eimbcke estrena hoy en México: el cine nacional llega via MUBI</h3>
+            <p class="sum">La quinta película de Fernando Eimbcke se estrena el 2 de julio en México y Latinoamérica distribuida por MUBI; ganó el Premio del Jurado Ecuménico en la Berlinale 76 e inauguró el FICG 41.</p>
+            <p class="why">Estreno de cine mexicano de autor con reconocimiento internacional, uno de los eventos más relevantes del arranque de julio para la audiencia cinéfila de Cine Premiere.</p>
+            <a class="src" href="https://www.proceso.com.mx/cultura/2026/6/27/moscas-de-eimbcke-se-estrenara-en-mexico-y-el-resto-de-latinoamerica-374911.html">Proceso</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">CP</span><img src="https://cinepremiere.com.mx/wp-content/uploads/2026/05/CARTELERA-PELICULAS-CINEMEX-ESTRENOS.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Cine Premiere</div>
+            <h3>Cartelera 1 de julio: Minions &amp; Monstruos, Engendro y Guy Ritchie en cines</h3>
+            <p class="sum">La semana arranca con Minions &amp; Monstruos, el terror finlandés Engendro y En la zona gris, el nuevo thriller de Guy Ritchie; también llega No dejes a los niños solos, película mexicana de Emilio Portes.</p>
+            <p class="why">Resumen de los estrenos de la semana, contenido esencial para los lectores de Cine Premiere que deciden qué ver en cines.</p>
+            <a class="src" href="https://cinepremiere.com.mx/cartelera-cinemex-estrenos-de-peliculas-en-cines.html">Cine Premiere</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">CP</span><img src="https://www.infobae.com/resizer/v2/M3ATRY7QI5HKDKDCBLIB4NCJYE.jpg?auth=fe3484a64a819abf53a64c3188f418487b07ef890b9b9e1eee6f4ac638108e38&amp;smart=true&amp;width=1200&amp;height=630&amp;quality=85" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Cine Premiere</div>
+            <h3>Toy Story 5 supera 585 mdd mundiales; México aporta más de 21 mdd</h3>
+            <p class="sum">La quinta entrega de Pixar mantiene el primer lugar en la taquilla mundial; México es el mayor mercado internacional de Disney para el filme con más de 21 millones de dólares y 5.27 millones de espectadores.</p>
+            <p class="why">Domina la taquilla nacional en este momento; dato clave de audiencia y recaudación para contextualizar el verano cinematográfico en México.</p>
+            <a class="src" href="https://www.infobae.com/estados-unidos/2026/06/30/toy-story-5-mantiene-el-primer-lugar-en-la-taquilla-mundial-y-supera-los-585-millones-de-dolares-por-delante-de-supergirl/">Infobae</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">CP</span><img src="https://www.infobae.com/resizer/v2/QW5IH4GTOVGRFOJ75WB3BQRTIE.jpg?auth=fab77c6b99c732810cbda0173bc29a78058336ff2f7a80c5b7a093a53da70133&amp;smart=true&amp;width=1200&amp;height=630&amp;quality=85" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Cine Premiere</div>
+            <h3>Moana live action estrena el 9 de julio en México con The Rock como Maui</h3>
+            <p class="sum">La versión en imagen real de Moana llega a los cines mexicanos el 9 de julio con Catherine Laga'aia como protagonista y Dwayne Johnson como Maui, en la cartelera de verano de Disney.</p>
+            <p class="why">Gran estreno familiar de temporada alta; compite con Minions y La Odisea por la taquilla de julio y es contenido prioritario para Cine Premiere.</p>
+            <a class="src" href="https://www.infobae.com/mexico/2026/03/23/el-live-action-de-moana-ya-tiene-fecha-de-estreno-en-mexico-y-revela-a-la-roca-como-maui/">Infobae México</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">CP</span><img src="https://www.informador.mx/__export/1782603105435/sites/elinformador/img/2026/06/27/yousafbhutta-netflix-7025347_1280_version1782602824164.jpg_463229646.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Cine Premiere</div>
+            <h3>Netflix julio 2026: Enola Holmes 3 y La casa de la pradera encabezan el mes</h3>
+            <p class="sum">Netflix México arranca julio con Enola Holmes 3 (1 de julio) y La casa de la pradera (9 de julio); el mes incluye además No tengo miedo (8 de julio) y el Home Run Derby 2026 de la MLB en vivo el 13 de julio.</p>
+            <p class="why">El streaming compite directamente con la cartelera; los estrenos de Netflix son contenido de alto interés y tráfico para Cine Premiere.</p>
+            <a class="src" href="https://www.informador.mx/entretenimiento/netflix-estos-son-los-estrenos-mas-esperados-de-julio-2026-20260627-0083.html">El Informador</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">CP</span><img src="https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/06/29/6a43190414751.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Cine Premiere</div>
+            <h3>Prime Video julio: Elle (precuela de Legalmente Rubia), Batman animado y Scary Movie</h3>
+            <p class="sum">Prime Video estrena en julio Elle, la precuela de Legalmente Rubia ambientada en 1995; el 22 llega Scary Movie: Terroríficamente Incorrecta y el 31 la segunda temporada de Batman: El Enmascarado.</p>
+            <p class="why">Títulos de alto perfil en streaming que compiten con el cine en sala; Cine Premiere puede generar cobertura comparada de plataformas vs. taquilla.</p>
+            <a class="src" href="https://www.excelsior.com.mx/espectaculos/estrenos-prime-video-julio-2026-que-ver">Excélsior</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">CP</span><img src="https://giff.mx/wp-content/uploads/2026/01/CONVOCATORIA_12026.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Cine Premiere</div>
+            <h3>GIFF 2026: la XXIX edición en Guanajuato será del 24 de julio al 2 de agosto</h3>
+            <p class="sum">El Festival Internacional de Cine Guanajuato confirmó sus fechas para la edición 29, con competencias de cortometraje con vínculo a los Oscar y apertura a producciones nacionales e internacionales.</p>
+            <p class="why">El GIFF es el festival de cine más importante del centro del país y nominador al Oscar; su arranque en julio es agenda editorial obligada para Cine Premiere.</p>
+            <a class="src" href="https://giff.mx/listas-la-convocatoria-becados-y-fechas-de-la-xxix-edicion-del-giff/">GIFF</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">CP</span><img src="https://palomaynacho.com/wp-content/uploads/2026/05/Cine-Corte-de-Caja.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Cine Premiere</div>
+            <h3>El cine mexicano suma 45 estrenos y cerca de 5 millones de espectadores en 2026</h3>
+            <p class="sum">A mitad de año las películas mexicanas acumulan alrededor de 334 millones de pesos en taquilla, con 45 títulos estrenados; ¿Quieres Ser Mi Novia? lidera con más de 100 millones de pesos de recaudación.</p>
+            <p class="why">Panorama semestral del desempeño del cine nacional; imprescindible para que Cine Premiere contextualice la industria local frente a los blockbusters de verano.</p>
+            <a class="src" href="https://palomaynacho.com/blog/cine-mexicano-en-2026-5-millones-de-espectadores/">Paloma y Nacho</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">CP</span><img src="https://www.directoresmexico.com.mx/wp-content/uploads/2026/01/64316.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Cine Premiere</div>
+            <h3>25 títulos mexicanos en cartelera 2026: Directores México publica la lista completa</h3>
+            <p class="sum">La Sociedad de Gestión Colectiva Directores México publicó la nómina de películas nacionales previstas para el año, encabezadas por Moscas de Eimbcke y No dejes a los niños solos de Emilio Portes.</p>
+            <p class="why">Fuente de referencia para el seguimiento del cine nacional; lista útil para planificar la cobertura editorial anual de Cine Premiere.</p>
+            <a class="src" href="https://www.directoresmexico.com.mx/cartelera-2026-que-titulos-mexicanos-se-estrenaran/">Directores México</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="mono">CP</span><img src="https://grupoanimal.sfo3.cdn.digitaloceanspaces.com/uploads/2026/06/estrenos-junio-2026-cines-streaming.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+          <div class="body">
+            <div class="ckick">Cine Premiere</div>
+            <h3>Balance junio 2026: Toy Story 5, Supergirl y el repunte del verano cinematográfico</h3>
+            <p class="sum">Junio cerró con una cartelera variada: Toy Story 5, Scary Movie 6, Amos del Universo y Supergirl en cines, más estrenos en streaming, consolidando el verano 2026 como uno de los más competidos en taquilla.</p>
+            <p class="why">Cierre editorial de junio y antesala de julio; permite a Cine Premiere hacer recuento del mes e identificar tendencias de la temporada alta.</p>
+            <a class="src" href="https://grupoanimal.mx/entretenimiento/estrenos-junio-2026-cines-streaming">Grupo Animal</a>
+          </div>
+        </article></div>
+    </section>
+
+  </main>
+
+  <div class="foot">
+    Generado automáticamente para los equipos editoriales de g21 comunicación ·
+    <a href="index.html">Ver historial</a> &middot; <a href="../index.html">Inicio</a>
+  </div>
+
+</body>
+</html>
